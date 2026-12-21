@@ -73,9 +73,9 @@
     <string name="home_no_recent_title">Нет недавних файлов</string>
     <string name="home_no_recent_body">Здесь появятся файлы, которые вы откроете.</string>
     <string name="home_device_files_title">Файлы на устройстве</string>
-    <string name="home_device_files_body_long">Выберите папки, из которых показывать PDF, например «Документы» или папку внутри «Загрузок» (Android не даёт приложениям видеть всю папку «Загрузки»). Word&amp;Office видит только выбранные вами папки, а файлы, открытые откуда угодно, остаются в «Недавних».</string>
-    <string name="home_no_pdfs_title">В ваших папках нет PDF</string>
-    <string name="home_no_pdfs_body">Здесь появятся PDF из добавленных вами папок.</string>
+    <string name="home_device_files_body_long">Выберите папки, в которых показывать поддерживаемые документы и книги, например «Документы» или папку внутри «Загрузок» (Android не даёт приложениям видеть всю папку «Загрузки»). Word&amp;Office видит только выбранные вами папки, а файлы, открытые откуда угодно, остаются в «Недавних».</string>
+    <string name="home_no_pdfs_title">В выбранных папках нет поддерживаемых файлов</string>
+    <string name="home_no_pdfs_body">Здесь появятся поддерживаемые документы и книги из добавленных вами папок.</string>
     <string name="home_add_folder">Добавить папку</string>
     <string name="home_just_now">Только что</string>
     <string name="home_starred_description">В избранном</string>
@@ -1331,7 +1331,7 @@
     <string name="files_none_kind_device">В добавленных папках нет файлов этого типа.</string>
     <string name="files_show_all_types">Показать все типы</string>
     <string name="files_none_device_title">В ваших папках нет файлов</string>
-    <string name="files_none_device_body">Здесь появятся PDF, документы, презентации, таблицы и изображения из добавленных папок.</string>
+    <string name="files_none_device_body">Здесь появятся книги, книги, PDF, документы, презентации, таблицы и изображения из добавленных папок.</string>
     <string name="files_looking">Поиск файлов…</string>
     <string name="files_device_body">Выберите папки, из которых показывать ваши файлы, например Documents или папку внутри Download (Android не даёт приложениям показывать всю папку Download). Word&amp;Office видит только выбранные папки, а файлы, открытые откуда угодно, остаются в «Недавних».</string>
     <string name="tool_split">Разделить</string>
