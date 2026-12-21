@@ -62,7 +62,7 @@ object DocumentTypes {
     val PICKABLE get() = OPENABLE + arrayOf("application/octet-stream", "text/xml", "application/xml", FB2)
 
     /** Everything the app opens. */
-    val OPENABLE = arrayOf(PDF) + WORD + SLIDES + SHEETS + TEXT + IMAGES + MIND_MAPS
+    val OPENABLE = arrayOf(PDF, FB2) + WORD + SLIDES + SHEETS + TEXT + IMAGES + MIND_MAPS
 
     private val WORD_EXTENSIONS = setOf("docx", "docm", "dotx", "dotm", "doc", "dot", "odt", "ott", "rtf")
     private val SLIDE_EXTENSIONS = setOf("pptx", "pptm", "ppsx", "ppsm", "potx", "potm", "ppt", "pps", "pot")
