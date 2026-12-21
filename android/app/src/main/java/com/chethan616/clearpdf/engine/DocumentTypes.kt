@@ -79,7 +79,7 @@ object DocumentTypes {
         Slides(com.chethan616.clearpdf.R.string.files_kind_slides, com.chethan616.clearpdf.ui.LucideIcons.Presentation, com.chethan616.clearpdf.R.string.kind_short_slides),
         Sheets(com.chethan616.clearpdf.R.string.files_kind_sheets, com.chethan616.clearpdf.ui.LucideIcons.Sheet, com.chethan616.clearpdf.R.string.kind_short_sheets),
         Text(com.chethan616.clearpdf.R.string.files_kind_text, com.chethan616.clearpdf.ui.LucideIcons.Type, com.chethan616.clearpdf.R.string.kind_short_text),
-        Books(com.chethan616.clearpdf.R.string.files_kind_books, com.chethan616.clearpdf.ui.LucideIcons.BookOpen, com.chethan616.clearpdf.R.string.kind_short_books),
+        Books(com.chethan616.clearpdf.R.string.files_kind_books, com.chethan616.clearpdf.ui.LucideIcons.FileText, com.chethan616.clearpdf.R.string.kind_short_books),
         Images(com.chethan616.clearpdf.R.string.files_kind_images, com.chethan616.clearpdf.ui.LucideIcons.Images, com.chethan616.clearpdf.R.string.kind_short_images),
         MindMaps(com.chethan616.clearpdf.R.string.files_kind_mindmaps, com.chethan616.clearpdf.ui.LucideIcons.Network, com.chethan616.clearpdf.R.string.kind_short_maps),
     }
