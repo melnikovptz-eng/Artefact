@@ -59,7 +59,7 @@ object DocumentTypes {
      * binary or XML, the way Android stores an .opml it doesn't know (the app reads them by name
      * and says so when one isn't something it opens).
      */
-    val PICKABLE get() = OPENABLE + arrayOf("application/octet-stream", "text/xml", "application/xml", FB2)
+    val PICKABLE get() = OPENABLE + arrayOf("application/octet-stream", "text/xml", "application/xml")
 
     /** Everything the app opens. */
     val OPENABLE = arrayOf(PDF, FB2) + WORD + SLIDES + SHEETS + TEXT + IMAGES + MIND_MAPS
