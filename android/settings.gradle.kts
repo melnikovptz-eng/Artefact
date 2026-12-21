@@ -25,6 +25,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Artefact"
+rootProject.name = "WordOffice"
 include(":app")
 include(":backdrop")
