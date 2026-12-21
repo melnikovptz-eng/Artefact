@@ -87,9 +87,9 @@
     <string name="home_no_recent_body">Files you open will appear here.</string>
     <string name="home_device_files_title">Files on your device</string>
     <!-- On this device, before any folder is added: the longer explanation -->
-    <string name="home_device_files_body_long">Choose folders to list PDFs from, such as Documents or a folder inside Download (Android doesn\'t let apps list the whole Download folder). Word&amp;Office sees only the folders you choose, and files you open from anywhere stay in Recent.</string>
-    <string name="home_no_pdfs_title">No PDFs in your folders</string>
-    <string name="home_no_pdfs_body">PDFs in the folders you added will appear here.</string>
+    <string name="home_device_files_body_long">Choose folders to list supported documents and books from, such as Documents or a folder inside Download (Android doesn\'t let apps list the whole Download folder). Word&amp;Office sees only the folders you choose, and files you open from anywhere stay in Recent.</string>
+    <string name="home_no_pdfs_title">No supported files in your folders</string>
+    <string name="home_no_pdfs_body">Supported documents and books in the folders you add will appear here.</string>
     <string name="home_add_folder">Add a folder</string>
 
     <!-- Home: a file's row, and when it was last opened -->
@@ -1778,7 +1778,7 @@
     <string name="files_none_kind_device">There are none of this type in the folders you added.</string>
     <string name="files_show_all_types">Show all types</string>
     <string name="files_none_device_title">No files in your folders</string>
-    <string name="files_none_device_body">PDFs, documents, slides, sheets and images in the folders you added will appear here.</string>
+    <string name="files_none_device_body">Documents, books, PDFs, slides, sheets and images in the folders you added will appear here.</string>
     <string name="files_looking">Looking for files…</string>
     <string name="files_device_body">Choose folders to list your files from, such as Documents or a folder inside Download (Android doesn\'t let apps list the whole Download folder). Word&amp;Office sees only the folders you choose, and files you open from anywhere stay in Recent.</string>
     <string name="tool_split">Split</string>
