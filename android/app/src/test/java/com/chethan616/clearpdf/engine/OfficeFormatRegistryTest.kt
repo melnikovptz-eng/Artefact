@@ -36,6 +36,12 @@ class OfficeFormatRegistryTest {
     }
 
     @Test
+    fun genericXmlIsNotMistakenForFb2() {
+        assertNull(OfficeFormatRegistry.byMimeType("application/xml"))
+        assertEquals("fb2", OfficeFormatRegistry.byMimeType("application/x-fictionbook+xml")?.extension)
+    }
+
+    @Test
     fun doesNotPretendPlannedFormatsAreAlreadyAvailable() {
         assertEquals(OfficeFormatRegistry.Capability.PLANNED, OfficeFormatRegistry.byExtension("Novel.epub")?.capability)
         assertEquals(OfficeFormatRegistry.Capability.PLANNED, OfficeFormatRegistry.byExtension("Novel.fb2")?.capability)
