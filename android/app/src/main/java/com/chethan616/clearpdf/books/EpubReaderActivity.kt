@@ -30,6 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import org.readium.navigator.web.fixedlayout.FixedWebConfiguration
 import org.readium.navigator.web.fixedlayout.FixedWebGoLocation
@@ -93,8 +94,8 @@ class EpubReaderActivity : ComponentActivity() {
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         TextButton(onClick = { finish() }) { Text("Назад") }
-                        Text("Книга EPUB", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
-                        TextButton(onClick = { searchOpen = !searchOpen }) { Text(if (searchOpen) "Закрыть поиск" else "Поиск") }
+                        Text(getString(R.string.book_reader_epub_title), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                        TextButton(onClick = { searchOpen = !searchOpen }) { Text(stringResource(if (searchOpen) R.string.book_search_close else R.string.book_search)) }
                         if (tocItems.isNotEmpty()) {
                             Box {
                                 TextButton(onClick = { tocExpanded = true }) { Text("Оглавление") }
@@ -131,7 +132,7 @@ class EpubReaderActivity : ComponentActivity() {
                                     onValueChange = { searchQuery = it },
                                     modifier = Modifier.weight(1f),
                                     singleLine = true,
-                                    label = { Text("Найти в книге") },
+                                    label = { Text(stringResource(R.string.book_search_hint)) },
                                 )
                                 TextButton(
                                     enabled = searchQuery.isNotBlank() && !searching,
@@ -142,11 +143,11 @@ class EpubReaderActivity : ComponentActivity() {
                                             searching = false
                                         }
                                     }
-                                ) { Text(if (searching) "…" else "Найти") }
+                                ) { Text(if (searching) "…" else stringResource(R.string.book_search_action)) }
                             }
                             if (searching) CircularProgressIndicator()
                             if (!searching && searchQuery.isNotBlank() && searchResults.isEmpty()) {
-                                Text("Совпадений не найдено.", style = MaterialTheme.typography.bodySmall)
+                                Text(stringResource(R.string.book_search_none), style = MaterialTheme.typography.bodySmall)
                             }
                             searchResults.take(5).forEach { result ->
                                 TextButton(
