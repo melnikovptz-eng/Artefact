@@ -20,7 +20,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.fragment.app.FragmentActivity
+import androidx.activity.ComponentActivity
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 import org.readium.navigator.web.reflowable.ReflowableWebRendition
@@ -42,7 +42,7 @@ import org.readium.r2.streamer.parser.DefaultPublicationParser
  * protected books are reported as unsupported rather than being sent to another document engine.
  */
 @OptIn(ExperimentalReadiumApi::class)
-class EpubReaderActivity : FragmentActivity() {
+class EpubReaderActivity : ComponentActivity() {
 
     private var publication: Publication? = null
     private var renditionState by mutableStateOf<org.readium.navigator.web.reflowable.ReflowableWebRenditionState?>(null)
