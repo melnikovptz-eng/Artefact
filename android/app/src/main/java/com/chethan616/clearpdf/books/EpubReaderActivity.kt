@@ -317,7 +317,7 @@ class EpubReaderActivity : ComponentActivity() {
     private fun flattenToc(link: org.readium.r2.shared.publication.Link): List<org.readium.r2.shared.publication.Link> =
         listOf(link) + link.children.flatMap(::flattenToc)
 
-    private fun locatorKey(uri: Uri): String = "locator_" + MessageDigest.getInstance("SHA-256")\n        .digest(uri.toString().toByteArray(Charsets.UTF_8))\n        .joinToString("") { "%02x".format(it) }
+    private fun locatorKey(uri: Uri): String = "locator_" + BookProgress.stableKey(uri.toString())
 
     override fun onPause() {
         saveReadingPosition()
