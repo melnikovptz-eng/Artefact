@@ -11,11 +11,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.getValue
@@ -41,6 +44,8 @@ import org.readium.navigator.web.reflowable.ReflowableWebRenditionState
 import org.readium.navigator.web.reflowable.preferences.ReflowableWebPreferences
 import org.readium.r2.shared.ExperimentalReadiumApi
 import org.readium.r2.shared.publication.Locator
+import org.readium.r2.shared.publication.services.content.Content
+import org.readium.r2.shared.publication.services.content.content
 import org.readium.r2.shared.publication.Publication
 import org.readium.r2.shared.util.asset.AssetRetriever
 import org.readium.r2.shared.util.getOrElse
@@ -64,6 +69,7 @@ class EpubReaderActivity : ComponentActivity() {
     private var loading by mutableStateOf(true)
     private var errorMessage by mutableStateOf<String?>(null)
     private var bookUri: Uri? = null
+    private var searchIndex: List<BookSearchResult>? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -74,6 +80,10 @@ class EpubReaderActivity : ComponentActivity() {
                 val fixed = fixedState
                 val reflowable = reflowableState
                 var tocExpanded by remember { mutableStateOf(false) }
+                var searchOpen by remember { mutableStateOf(false) }
+                var searchQuery by remember { mutableStateOf("") }
+                var searchResults by remember { mutableStateOf<List<BookSearchResult>>(emptyList()) }
+                var searching by remember { mutableStateOf(false) }
                 val currentPublication = publication
                 val tocItems = currentPublication?.tableOfContents.orEmpty().flatMap(::flattenToc)
                 Column(Modifier.fillMaxSize()) {
@@ -84,6 +94,7 @@ class EpubReaderActivity : ComponentActivity() {
                     ) {
                         TextButton(onClick = { finish() }) { Text("Назад") }
                         Text("Книга EPUB", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                        TextButton(onClick = { searchOpen = !searchOpen }) { Text(if (searchOpen) "Закрыть поиск" else "Поиск") }
                         if (tocItems.isNotEmpty()) {
                             Box {
                                 TextButton(onClick = { tocExpanded = true }) { Text("Оглавление") }
@@ -108,6 +119,47 @@ class EpubReaderActivity : ComponentActivity() {
                                             }
                                         )
                                     }
+                                }
+                            }
+                        }
+                    }
+                    if (searchOpen) {
+                        Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp)) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                OutlinedTextField(
+                                    value = searchQuery,
+                                    onValueChange = { searchQuery = it },
+                                    modifier = Modifier.weight(1f),
+                                    singleLine = true,
+                                    label = { Text("Найти в книге") },
+                                )
+                                TextButton(
+                                    enabled = searchQuery.isNotBlank() && !searching,
+                                    onClick = {
+                                        searching = true
+                                        lifecycleScope.launch {
+                                            searchResults = findMatches(searchQuery.trim())
+                                            searching = false
+                                        }
+                                    }
+                                ) { Text(if (searching) "…" else "Найти") }
+                            }
+                            if (searching) CircularProgressIndicator()
+                            if (!searching && searchQuery.isNotBlank() && searchResults.isEmpty()) {
+                                Text("Совпадений не найдено.", style = MaterialTheme.typography.bodySmall)
+                            }
+                            searchResults.take(5).forEach { result ->
+                                TextButton(
+                                    onClick = {
+                                        lifecycleScope.launch {
+                                            val locator = result.locator
+                                            fixedState?.controller?.goTo(FixedWebGoLocation(locator.href))
+                                            reflowableState?.controller?.goTo(ReflowableWebGoLocation(locator))
+                                        }
+                                    },
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Text(result.excerpt, maxLines = 2)
                                 }
                             }
                         }
@@ -226,6 +278,18 @@ class EpubReaderActivity : ComponentActivity() {
         }
     }
 
+    private suspend fun findMatches(query: String): List<BookSearchResult> {
+        val index = searchIndex ?: withContext(kotlinx.coroutines.Dispatchers.IO) {
+            publication?.content()?.elements().orEmpty()
+                .filterIsInstance<Content.TextualElement>()
+                .mapNotNull { element ->
+                    val text = element.text?.trim().orEmpty()
+                    if (text.isBlank()) null else BookSearchResult(element.locator, text)
+                }
+        }.also { searchIndex = it }
+        return index.filter { it.excerpt.contains(query, ignoreCase = true) }.take(100)
+    }
+
     private fun readSavedLocator(uri: Uri): Locator? {
         val preferences = getSharedPreferences("epub_reader", MODE_PRIVATE)
         val stableKey = locatorKey(uri)
@@ -265,3 +329,5 @@ class EpubReaderActivity : ComponentActivity() {
         super.onDestroy()
     }
 }
+
+private data class BookSearchResult(val locator: Locator, val excerpt: String)
