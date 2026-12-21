@@ -1616,4 +1616,53 @@
     <string name="trash_expires">Можно восстановить до %1$s</string>
     <string name="trash_title_count">Недавно удалённые (%1$d)</string>
     <string name="copy_choose_different_file">Выберите другой файл для сохранения копии.</string>
+
+    <string name="app_name" translatable="false">Word&amp;Office</string>
+    <string name="app_language_simplified_chinese" translatable="false">简体中文</string>
+    <string name="files_kind_books">Книги</string>
+    <string name="kind_short_books">Книги</string>
+    <string name="files_none_books">Нет книг</string>
+    <string name="fill_tab_type">Текст</string>
+    <string name="fill_type_name">Введите имя</string>
+    <string name="fill_style_script">Рукописный</string>
+    <string name="fill_style_classic">Классический</string>
+    <string name="fill_style_modern">Современный</string>
+    <string name="edit_add_link">Добавить ссылку</string>
+    <string name="edit_link_hint">Проведите по тексту или изображению, чтобы сделать его интерактивным.</string>
+    <string name="edit_link_web">Веб-ссылка</string>
+    <string name="edit_link_page">Страница в этом PDF</string>
+    <string name="edit_link_address">Веб-адрес (https://…)</string>
+    <string name="edit_link_number">Номер страницы (1–%1$d)</string>
+    <string name="export_highlights">Экспорт выделений</string>
+    <string name="export_highlight_notes">Добавить примечания</string>
+    <string name="export_highlight_md">Markdown (.md)</string>
+    <string name="export_highlight_txt">Обычный текст (.txt)</string>
+    <string name="export_highlights_empty">Не удалось извлечь выделенный или подчёркнутый текст.</string>
+    <string name="preview_preferred_apps">Приложения для быстрого просмотра</string>
+    <string name="preview_choose_apps">Выберите приложения для открытия. Снимите все отметки, чтобы открывать файлы прямо в Word&amp;Office.</string>
+    <string name="preview_no_preferred">Ни одно из выбранных приложений не может открыть этот файл.</string>
+    <string name="web_preview">Предпросмотр ссылки</string>
+    <string name="web_open">Открыть в браузере</string>
+    <string name="web_copy">Копировать ссылку</string>
+    <string name="web_no_browser">Не удалось открыть ссылку в браузере.</string>
+    <string name="my_qr">Мой QR-код</string>
+    <string name="my_qr_phone">Телефон (необязательно)</string>
+    <string name="my_qr_link">Ссылка на профиль (необязательно)</string>
+    <string name="my_qr_show">Показать мой QR-код</string>
+    <string name="my_qr_edit">Изменить данные</string>
+    <string name="my_qr_share">Поделиться изображением</string>
+    <string name="my_qr_hint">Выберите контактные данные для QR-кода. Они сохраняются на этом устройстве.</string>
+    <string name="my_qr_scan">Сканировать для добавления контакта</string>
+    <string name="my_qr_error">Не удалось отправить изображение QR-кода.</string>
+    <string name="qr_from_image">Сканировать изображение</string>
+    <string name="qr_reading_image">Сканирование изображения…</string>
+    <string name="qr_image_empty">QR-код не найден. Попробуйте другое изображение.</string>
+    <string name="qr_picker_unavailable">Выбор изображений недоступен.</string>
+    <string name="qr_image_error">Не удалось прочитать изображение. Попробуйте другое.</string>
+    <string name="qr_camera_unavailable">Камера недоступна. Можно отсканировать изображение.</string>
+    <string name="notes_archive_count">В архиве (%1$d)</string>
+    <string name="notes_tasks_archived">Выполненные задачи перемещены в архив</string>
+    <string name="notes_completion_unknown">Время выполнения неизвестно</string>
+    <string name="notes_completed_at">Выполнено: %1$s</string>
+
 </resources>
