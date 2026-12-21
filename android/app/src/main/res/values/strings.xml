@@ -596,7 +596,7 @@
     <string name="sign_remove_id_title">Remove digital ID?</string>
     <string name="sign_remove">Remove</string>
     <!-- Translator note: %1$s is the person's name on the digital ID -->
-    <string name="sign_remove_id_message">%1$s\'s digital ID is removed from Artefact. Documents already signed with it keep their signatures.</string>
+    <string name="sign_remove_id_message">%1$s\'s digital ID is removed from Word&amp;Office. Documents already signed with it keep their signatures.</string>
 
     <!-- Digital signatures: the password of a digital ID file being added -->
     <string name="sign_add">Add</string>
@@ -615,7 +615,7 @@
     <string name="sign_password_again">The password again</string>
     <string name="sign_password_short">The password needs at least 8 characters.</string>
     <string name="sign_password_mismatch">The passwords don\'t match.</string>
-    <string name="sign_password_note">Artefact doesn\'t keep the password and can\'t recover it: you type it each time you sign.</string>
+    <string name="sign_password_note">Word&amp;Office doesn\'t keep the password and can\'t recover it: you type it each time you sign.</string>
 
     <!-- Digital signatures: tapping an empty signature field -->
     <string name="sign_add_your_signature">Add your signature</string>
@@ -1853,10 +1853,10 @@
     <string name="fill_tab_photo">Photo</string>
     <string name="scan_from_gallery">Add from gallery</string>
     <string name="lock_app">App lock</string>
-    <string name="lock_app_body">Ask for your fingerprint, face or phone PIN when Artefact opens</string>
-    <string name="lock_locked">Artefact is locked</string>
+    <string name="lock_app_body">Ask for your fingerprint, face or phone PIN when Word&amp;Office opens</string>
+    <string name="lock_locked">Word&amp;Office is locked</string>
     <string name="lock_unlock">Unlock</string>
-    <string name="lock_unlock_title">Unlock Artefact</string>
+    <string name="lock_unlock_title">Unlock Word&amp;Office</string>
     <string name="lock_note_open">Open locked note</string>
     <string name="lock_note_lock">Lock note</string>
     <string name="lock_note_unlock">Unlock note</string>
@@ -1928,7 +1928,7 @@
     <string name="whatsnew_fixed_body">Thanks to everyone who reported them.</string>
     <string name="whatsnew_done_eyebrow">All set</string>
     <string name="whatsnew_done_title">Enjoy</string>
-    <string name="whatsnew_done_accent">Artefact</string>
+    <string name="whatsnew_done_accent">Word&amp;Office</string>
     <string name="whatsnew_done_body">Thanks to Kzyube, Suryakarthik-1, the-abhishekroy, Behdad-kanaani, HiccupHaddock30 and FeiLiuEM for their pull requests, and to everyone who reported issues and tested.</string>
     <string name="whatsnew_done">Let\'s go</string>
     <string name="whatsnew_try">Try it</string>
@@ -1953,7 +1953,7 @@
     <string name="whatsnew_f_library">Export your library</string>
     <string name="whatsnew_f_library_body">Save notes, folders and their media as a ZIP from Settings.</string>
     <string name="whatsnew_f_audio">Your music keeps playing</string>
-    <string name="whatsnew_f_audio_body">Audio carries on while you read and when Artefact is in the background.</string>
+    <string name="whatsnew_f_audio_body">Audio carries on while you read and when Word&amp;Office is in the background.</string>
     <string name="whatsnew_e_home">Home, your way</string>
     <string name="whatsnew_e_home_body">A Folders filter, swipe between categories, and choose the shortcut beside +.</string>
     <string name="whatsnew_e_files">Quicker Files</string>
@@ -1973,7 +1973,7 @@
     <string name="whatsnew_e_smooth">Smoother Home</string>
     <string name="whatsnew_e_smooth_body">Card menus no longer stutter as you scroll.</string>
     <string name="whatsnew_e_languages">Turkish</string>
-    <string name="whatsnew_e_languages_body">Artefact now speaks Turkish, and every language is filled in.</string>
+    <string name="whatsnew_e_languages_body">Word&amp;Office now speaks Turkish, and every language is filled in.</string>
     <string name="whatsnew_x_crop">Cropping all pages of a PDF works again.</string>
     <string name="whatsnew_x_rotate">PDF text stays sharp after you turn to landscape.</string>
     <string name="whatsnew_x_retyped">Retyped PDF text no longer goes invisible.</string>
