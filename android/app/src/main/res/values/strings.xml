@@ -1103,6 +1103,7 @@
     <string name="files_kind_slides">Presentations</string>
     <string name="files_kind_sheets">Spreadsheets</string>
     <string name="files_kind_text">Text files</string>
+    <string name="files_kind_books">Books</string>
     <string name="files_kind_images">Pictures</string>
     <string name="photo_exposure">Exposure</string>
     <string name="photo_contrast">Contrast</string>
@@ -1672,6 +1673,7 @@
     <string name="kind_short_slides">Slides</string>
     <string name="kind_short_sheets">Sheets</string>
     <string name="kind_short_text">Text</string>
+    <string name="kind_short_books">Books</string>
     <string name="kind_short_images">Photos</string>
     <string name="kind_short_maps">Maps</string>
     <string name="widget_starred_name">Starred</string>
