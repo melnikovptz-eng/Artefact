@@ -1656,4 +1656,17 @@
     <string name="trash_expires">يمكن استعادته حتى %1$s</string>
     <string name="trash_title_count">المحذوفة مؤخرًا (%1$d)</string>
     <string name="copy_choose_different_file">اختر ملفًا آخر لحفظ النسخة.</string>
+    <string name="book_progress_percent">مقروء %1$d%%</string>
+    <string name="book_reader_epub_title">كتاب EPUB</string>
+    <string name="book_reader_fb2_title">كتاب FB2</string>
+    <string name="book_search">بحث</string>
+    <string name="book_search_close">إغلاق البحث</string>
+    <string name="book_search_hint">ابحث في الكتاب</string>
+    <string name="book_search_action">بحث</string>
+    <string name="book_search_none">لم يتم العثور على نتائج.</string>
+    <string name="book_font_decrease">تصغير حجم النص</string>
+    <string name="book_font_increase">تكبير حجم النص</string>
+    <string name="book_error_open_fb2">تعذر فتح ملف FB2.</string>
+    <string name="book_error_open_file">تعذر فتح الملف.</string>
+    <string name="book_error_empty_text">لم يتم العثور على نص قابل للقراءة في هذا الكتاب.</string>
 </resources>
