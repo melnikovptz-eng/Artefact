@@ -228,8 +228,14 @@ class EpubReaderActivity : ComponentActivity() {
     }
 
     private fun readSavedLocator(uri: Uri): Locator? {
-        val raw = getSharedPreferences("epub_reader", MODE_PRIVATE)
-            .getString(locatorKey(uri), null) ?: return null
+        val preferences = getSharedPreferences("epub_reader", MODE_PRIVATE)
+        val stableKey = locatorKey(uri)
+        val legacyKey = "locator_" + uri.toString().hashCode()
+        val raw = preferences.getString(stableKey, null)
+            ?: preferences.getString(legacyKey, null)?.also {
+                preferences.edit().putString(stableKey, it).remove(legacyKey).apply()
+            }
+            ?: return null
         return runCatching { Locator.fromJSON(JSONObject(raw)) }.getOrNull()
     }
 
