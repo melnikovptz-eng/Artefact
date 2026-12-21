@@ -2075,4 +2075,10 @@
     <string name="book_search_hint">Find in book</string>
     <string name="book_search_action">Find</string>
     <string name="book_search_none">No matches found.</string>
+    <string name="book_reader_fb2_title">FB2 book</string>
+    <string name="book_font_decrease">Decrease text size</string>
+    <string name="book_font_increase">Increase text size</string>
+    <string name="book_error_open_fb2">Could not open the FB2 file.</string>
+    <string name="book_error_open_file">Could not open the file.</string>
+    <string name="book_error_empty_text">No readable text was found in this book.</string>
 </resources>
