@@ -38,7 +38,7 @@ class OfficeFormatRegistryTest {
     @Test
     fun doesNotPretendPlannedFormatsAreAlreadyAvailable() {
         assertEquals(OfficeFormatRegistry.Capability.PLANNED, OfficeFormatRegistry.byExtension("Novel.epub")?.capability)
-        assertEquals(OfficeFormatRegistry.Capability.PLANNED, OfficeFormatRegistry.byExtension("Novel.fb2")?.capability)
+        assertEquals(OfficeFormatRegistry.Capability.VIEW, OfficeFormatRegistry.byExtension("Novel.fb2")?.capability)
     }
 
     @Test
