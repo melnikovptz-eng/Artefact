@@ -82,8 +82,23 @@ object DocumentTypes {
         MindMaps(com.chethan616.clearpdf.R.string.files_kind_mindmaps, com.chethan616.clearpdf.ui.LucideIcons.Network, com.chethan616.clearpdf.R.string.kind_short_maps),
     }
 
-    /** The kind a file named [name] is. */
-    fun kindOf(name: String): Kind = when (extension(name)) {
+    /** The registered Word&Office format, if this format has an explicit capability entry. */
+    fun formatOf(name: String): OfficeFormatRegistry.Format? = OfficeFormatRegistry.byExtension(name)
+
+    /** The kind a file named [name] is. Registered office formats use the central format catalog. */
+    fun kindOf(name: String): Kind {
+        val registered = formatOf(name)
+        if (registered != null) {
+            when (registered.family) {
+                OfficeFormatRegistry.Family.PDF -> return Kind.Pdf
+                OfficeFormatRegistry.Family.DOCUMENTS -> return Kind.Word
+                OfficeFormatRegistry.Family.SPREADSHEETS -> return Kind.Sheets
+                OfficeFormatRegistry.Family.PRESENTATIONS -> return Kind.Slides
+                OfficeFormatRegistry.Family.TEXT -> return Kind.Text
+                OfficeFormatRegistry.Family.BOOKS -> return Kind.Text
+            }
+        }
+        return when (extension(name)) {
         in WORD_EXTENSIONS -> Kind.Word
         in SLIDE_EXTENSIONS -> Kind.Slides
         in SHEET_EXTENSIONS -> Kind.Sheets
@@ -91,6 +106,7 @@ object DocumentTypes {
         in IMAGE_EXTENSIONS -> Kind.Images
         in MAP_EXTENSIONS -> Kind.MindMaps
         else -> Kind.Pdf
+        }
     }
 
     private fun extension(name: String) = name.substringAfterLast('.', "").lowercase()
