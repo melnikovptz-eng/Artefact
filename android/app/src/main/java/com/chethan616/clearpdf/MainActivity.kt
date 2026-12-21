@@ -135,10 +135,10 @@ open class MainActivity : ComponentActivity() {
         } else {
             com.chethan616.clearpdf.books.Fb2ReaderActivity::class.java
         }
-        val mime = if (isEpub) DocumentTypes.EPUB else DocumentTypes.FB2
+        val bookMime = if (isEpub) DocumentTypes.EPUB else DocumentTypes.FB2
         val intent = Intent(this, target)
             .setAction(Intent.ACTION_VIEW)
-            .setDataAndType(uri, mime)
+            .setDataAndType(uri, bookMime)
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         launchSafely { startActivity(intent) }
     }
