@@ -450,6 +450,7 @@ private fun DeskHeader(vm: AppViewModel) {
             GlassMenuItem(stringResource(R.string.today_title), LucideIcons.Sun) { vm.openDeskPage(DeskPage.Today) },
             GlassMenuItem(stringResource(R.string.thought_title), LucideIcons.Sparkles) { vm.openDeskPage(DeskPage.Thoughts) },
             GlassMenuItem(stringResource(R.string.home_tab_files), LucideIcons.FolderOpen) { vm.homeTab = HomeTab.Files },
+            GlassMenuItem(stringResource(R.string.files_kind_books), LucideIcons.FileText) { vm.homeTab = HomeTab.Books },
             GlassMenuItem(stringResource(R.string.saved_links), LucideIcons.Link) { vm.savedLinksOpen = true },
             GlassMenuItem(stringResource(R.string.home_tab_tools), LucideIcons.Wrench) { vm.homeTab = HomeTab.Tools },
             GlassMenuItem(stringResource(R.string.voice_import), LucideIcons.Mic) { vm.pickAudio() },
