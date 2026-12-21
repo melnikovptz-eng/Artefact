@@ -3,6 +3,7 @@ package com.chethan616.clearpdf.books
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -21,13 +22,22 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.activity.ComponentActivity
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
+import org.json.JSONObject
+import org.readium.navigator.web.fixedlayout.FixedWebConfiguration
+import org.readium.navigator.web.fixedlayout.FixedWebGoLocation
+import org.readium.navigator.web.fixedlayout.FixedWebRendition
+import org.readium.navigator.web.fixedlayout.FixedWebRenditionFactory
+import org.readium.navigator.web.fixedlayout.FixedWebRenditionState
+import org.readium.navigator.web.fixedlayout.preferences.FixedWebPreferences
+import org.readium.navigator.web.reflowable.ReflowableWebGoLocation
 import org.readium.navigator.web.reflowable.ReflowableWebRendition
 import org.readium.navigator.web.reflowable.ReflowableWebRenditionFactory
+import org.readium.navigator.web.reflowable.ReflowableWebRenditionState
 import org.readium.navigator.web.reflowable.preferences.ReflowableWebPreferences
 import org.readium.r2.shared.ExperimentalReadiumApi
+import org.readium.r2.shared.publication.Locator
 import org.readium.r2.shared.publication.Publication
 import org.readium.r2.shared.util.asset.AssetRetriever
 import org.readium.r2.shared.util.getOrElse
@@ -37,25 +47,29 @@ import org.readium.r2.streamer.PublicationOpener
 import org.readium.r2.streamer.parser.DefaultPublicationParser
 
 /**
- * Initial offline EPUB reader based on Readium 3.2.
+ * Offline EPUB reader using Readium 3.2.
  *
- * This first route supports reflowable EPUB publications. Fixed-layout publications and DRM
- * protected books are reported as unsupported rather than being sent to another document engine.
+ * Supports both reflowable and fixed-layout EPUB publications. The last Readium locator is
+ * persisted locally so reopening a book returns to the previous reading position.
  */
 @OptIn(ExperimentalReadiumApi::class)
 class EpubReaderActivity : ComponentActivity() {
 
     private var publication: Publication? = null
-    private var renditionState by mutableStateOf<org.readium.navigator.web.reflowable.ReflowableWebRenditionState?>(null)
+    private var reflowableState by mutableStateOf<ReflowableWebRenditionState?>(null)
+    private var fixedState by mutableStateOf<FixedWebRenditionState?>(null)
     private var loading by mutableStateOf(true)
     private var errorMessage by mutableStateOf<String?>(null)
+    private var bookUri: Uri? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val uri = documentUri(intent)
+        bookUri = uri
         setContent {
             MaterialTheme {
-                val state = renditionState
+                val fixed = fixedState
+                val reflowable = reflowableState
                 Column(Modifier.fillMaxSize()) {
                     Row(
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
@@ -66,8 +80,12 @@ class EpubReaderActivity : ComponentActivity() {
                         Text("Книга EPUB", style = MaterialTheme.typography.titleLarge)
                     }
                     when {
-                        state != null -> ReflowableWebRendition(
-                            state = state,
+                        fixed != null -> FixedWebRendition(
+                            state = fixed,
+                            modifier = Modifier.weight(1f)
+                        )
+                        reflowable != null -> ReflowableWebRendition(
+                            state = reflowable,
                             modifier = Modifier.weight(1f)
                         )
                         loading -> Box(
@@ -82,6 +100,7 @@ class EpubReaderActivity : ComponentActivity() {
                 }
             }
         }
+
         if (uri == null) {
             loading = false
             errorMessage = "Не удалось получить файл EPUB."
@@ -123,20 +142,44 @@ class EpubReaderActivity : ComponentActivity() {
                     return@launch
                 }
 
-            val factory = ReflowableWebRenditionFactory(
+            val savedLocator = readSavedLocator(uri)
+            val fixedFactory = FixedWebRenditionFactory(
                 application = application,
-                publication = opened
+                publication = opened,
+                configuration = FixedWebConfiguration()
             )
-            if (factory == null) {
-                opened.close()
+            if (fixedFactory != null) {
+                val preferencesEditor = fixedFactory.createPreferencesEditor(FixedWebPreferences())
+                val state = fixedFactory.createRenditionState(
+                    initialSettings = preferencesEditor.settings,
+                    initialLocation = savedLocator?.let(::FixedWebGoLocation)
+                ).getOrElse {
+                    opened.close()
+                    loading = false
+                    errorMessage = it.message
+                    return@launch
+                }
+                publication = opened
+                fixedState = state
                 loading = false
-                errorMessage = "Этот EPUB использует фиксированную раскладку или защиту DRM. Пока поддерживаются обычные EPUB с перетекающим текстом."
                 return@launch
             }
 
-            val preferencesEditor = factory.createPreferencesEditor(ReflowableWebPreferences())
-            val state = factory.createRenditionState(
-                initialSettings = preferencesEditor.settings
+            val reflowableFactory = ReflowableWebRenditionFactory(
+                application = application,
+                publication = opened
+            )
+            if (reflowableFactory == null) {
+                opened.close()
+                loading = false
+                errorMessage = "Этот файл не поддерживается. Нужен обычный EPUB без DRM и с корректной структурой публикации."
+                return@launch
+            }
+
+            val preferencesEditor = reflowableFactory.createPreferencesEditor(ReflowableWebPreferences())
+            val state = reflowableFactory.createRenditionState(
+                initialSettings = preferencesEditor.settings,
+                initialLocation = savedLocator?.let(::ReflowableWebGoLocation)
             ).getOrElse {
                 opened.close()
                 loading = false
@@ -145,9 +188,33 @@ class EpubReaderActivity : ComponentActivity() {
             }
 
             publication = opened
-            renditionState = state
+            reflowableState = state
             loading = false
         }
+    }
+
+    private fun readSavedLocator(uri: Uri): Locator? {
+        val raw = getSharedPreferences("epub_reader", MODE_PRIVATE)
+            .getString(locatorKey(uri), null) ?: return null
+        return runCatching { Locator.fromJSON(JSONObject(raw)) }.getOrNull()
+    }
+
+    private fun saveReadingPosition() {
+        val uri = bookUri ?: return
+        val locator = fixedState?.controller?.location?.toLocator()
+            ?: reflowableState?.controller?.location?.toLocator()
+            ?: return
+        getSharedPreferences("epub_reader", MODE_PRIVATE)
+            .edit()
+            .putString(locatorKey(uri), locator.toJSON().toString())
+            .apply()
+    }
+
+    private fun locatorKey(uri: Uri): String = "locator_" + uri.toString().hashCode()
+
+    override fun onPause() {
+        saveReadingPosition()
+        super.onPause()
     }
 
     override fun onDestroy() {
