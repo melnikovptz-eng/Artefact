@@ -126,8 +126,16 @@ class Fb2ReaderActivity : ComponentActivity() {
                     LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
                 ))
                 val positionKey = positionKey(uri)
+                val legacyPositionKey = "position_" + uri.toString().hashCode()
                 scroll.post {
-                    scroll.scrollTo(0, readerPreferences.getInt(positionKey, 0))
+                    val savedY = readerPreferences.getInt(
+                        positionKey,
+                        readerPreferences.getInt(legacyPositionKey, 0),
+                    )
+                    if (!readerPreferences.contains(positionKey) && readerPreferences.contains(legacyPositionKey)) {
+                        readerPreferences.edit().putInt(positionKey, savedY).remove(legacyPositionKey).apply()
+                    }
+                    scroll.scrollTo(0, savedY)
                 }
                 if (book.paragraphs.isEmpty()) {
                     Toast.makeText(this@Fb2ReaderActivity, "Текст книги не найден", Toast.LENGTH_LONG).show()
