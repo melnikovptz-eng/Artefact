@@ -2068,4 +2068,5 @@
     <string name="trash_expires">Recoverable until %1$s</string>
     <string name="trash_title_count">Recently Deleted (%1$d)</string>
     <string name="copy_choose_different_file">Choose a different file to save the copy.</string>
+    <string name="book_progress_percent">Read %1$d%%</string>
 </resources>
