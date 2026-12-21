@@ -21,6 +21,7 @@ class OfficeFormatRegistryTest {
             OfficeFormatRegistry.byMimeType("application/vnd.openxmlformats-officedocument.wordprocessingml.document")?.extension,
         )
         assertEquals("pdf", OfficeFormatRegistry.byMimeType("application/pdf")?.extension)
+        assertEquals("epub", OfficeFormatRegistry.byMimeType("application/epub+zip")?.extension)
     }
 
     @Test
