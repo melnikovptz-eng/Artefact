@@ -57,7 +57,7 @@ object OfficeFormatRegistry {
         Format("pptx", setOf("application/vnd.openxmlformats-officedocument.presentationml.presentation"),
             Family.PRESENTATIONS, Capability.VIEW, "Просмотр; полноценное редактирование слайдов ещё не реализовано."),
         Format("epub", setOf("application/epub+zip"), Family.BOOKS, Capability.VIEW,
-            "Чтение обычных EPUB с перетекающим текстом через Readium; фиксированная раскладка и DRM пока не поддерживаются."),
+            "Чтение EPUB с перетекающим текстом и фиксированной раскладкой через Readium; есть оглавление и сохранение позиции, DRM пока не поддерживается."),
         Format("fb2", setOf("application/x-fictionbook+xml"), Family.BOOKS,
             Capability.VIEW, "Базовое чтение текста и метаданных; изображения, сноски и стили пока не поддерживаются."),
         Format("txt", setOf("text/plain"), Family.TEXT, Capability.EDIT,
