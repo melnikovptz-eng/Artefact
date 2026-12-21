@@ -69,10 +69,10 @@ object OfficeFormatRegistry {
     fun all(): List<Format> = formats
 
     fun byExtension(fileName: String): Format? =
-        formats.firstOrNull { fileName.substringAfterLast('.', "").equals(it.extension, ignoreCase = true) }
+        formats.firstOrNull { fileName.substringAfterLast('.', "").trim().equals(it.extension, ignoreCase = true) }
 
     fun byMimeType(mimeType: String?): Format? =
-        mimeType?.let { type -> formats.firstOrNull { type in it.mimeTypes } }
+        mimeType?.substringBefore(';')?.trim()?.lowercase()?.let { type -> formats.firstOrNull { type in it.mimeTypes } }
 
     fun editableFormats(): List<Format> = formats.filter { it.capability == Capability.EDIT }
 
