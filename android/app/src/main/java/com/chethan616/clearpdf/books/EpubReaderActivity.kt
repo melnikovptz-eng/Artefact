@@ -13,11 +13,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -70,6 +73,9 @@ class EpubReaderActivity : ComponentActivity() {
             MaterialTheme {
                 val fixed = fixedState
                 val reflowable = reflowableState
+                var tocExpanded by remember { mutableStateOf(false) }
+                val currentPublication = publication
+                val tocItems = currentPublication?.tableOfContents.orEmpty().flatMap(::flattenToc)
                 Column(Modifier.fillMaxSize()) {
                     Row(
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
@@ -77,7 +83,34 @@ class EpubReaderActivity : ComponentActivity() {
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         TextButton(onClick = { finish() }) { Text("Назад") }
-                        Text("Книга EPUB", style = MaterialTheme.typography.titleLarge)
+                        Text("Книга EPUB", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                        if (tocItems.isNotEmpty()) {
+                            Box {
+                                TextButton(onClick = { tocExpanded = true }) { Text("Оглавление") }
+                                DropdownMenu(
+                                    expanded = tocExpanded,
+                                    onDismissRequest = { tocExpanded = false }
+                                ) {
+                                    tocItems.forEach { item ->
+                                        DropdownMenuItem(
+                                            text = { Text(item.title ?: item.href.toString()) },
+                                            onClick = {
+                                                tocExpanded = false
+                                                val target = currentPublication?.url(item) ?: return@DropdownMenuItem
+                                                lifecycleScope.launch {
+                                                    val fixedController = fixedState?.controller
+                                                    if (fixedController != null) {
+                                                        fixedController.goTo(target)
+                                                    } else {
+                                                        reflowableState?.controller?.goTo(target)
+                                                    }
+                                                }
+                                            }
+                                        )
+                                    }
+                                }
+                            }
+                        }
                     }
                     when {
                         fixed != null -> FixedWebRendition(
@@ -209,6 +242,9 @@ class EpubReaderActivity : ComponentActivity() {
             .putString(locatorKey(uri), locator.toJSON().toString())
             .apply()
     }
+
+    private fun flattenToc(link: org.readium.r2.shared.publication.Link): List<org.readium.r2.shared.publication.Link> =
+        listOf(link) + link.children.flatMap(::flattenToc)
 
     private fun locatorKey(uri: Uri): String = "locator_" + uri.toString().hashCode()
 
