@@ -16,6 +16,7 @@ import com.chethan616.clearpdf.engine.Fb2Parser
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.security.MessageDigest
 
 /**
  * Minimal offline FB2 reading screen.
@@ -163,7 +164,7 @@ class Fb2ReaderActivity : ComponentActivity() {
         super.onPause()
     }
 
-    private fun positionKey(uri: Uri): String = "position_" + uri.toString().hashCode()
+    private fun positionKey(uri: Uri): String = "position_" + MessageDigest.getInstance("SHA-256")\n        .digest(uri.toString().toByteArray(Charsets.UTF_8))\n        .joinToString("") { "%02x".format(it) }
 
     private fun centeredParams() = LinearLayout.LayoutParams(
         LinearLayout.LayoutParams.WRAP_CONTENT,
