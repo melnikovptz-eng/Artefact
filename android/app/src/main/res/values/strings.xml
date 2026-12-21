@@ -2069,4 +2069,10 @@
     <string name="trash_title_count">Recently Deleted (%1$d)</string>
     <string name="copy_choose_different_file">Choose a different file to save the copy.</string>
     <string name="book_progress_percent">Read %1$d%%</string>
+    <string name="book_reader_epub_title">EPUB book</string>
+    <string name="book_search">Search</string>
+    <string name="book_search_close">Close search</string>
+    <string name="book_search_hint">Find in book</string>
+    <string name="book_search_action">Find</string>
+    <string name="book_search_none">No matches found.</string>
 </resources>
