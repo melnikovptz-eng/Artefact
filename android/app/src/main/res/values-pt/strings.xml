@@ -1576,4 +1576,17 @@
     <string name="trash_expires">Recuperável até %1$s</string>
     <string name="trash_title_count">Apagados recentemente (%1$d)</string>
     <string name="copy_choose_different_file">Escolha outro ficheiro para guardar a cópia.</string>
+    <string name="book_progress_percent">Lido %1$d%%</string>
+    <string name="book_reader_epub_title">Livro EPUB</string>
+    <string name="book_reader_fb2_title">Livro FB2</string>
+    <string name="book_search">Pesquisar</string>
+    <string name="book_search_close">Fechar pesquisa</string>
+    <string name="book_search_hint">Pesquisar no livro</string>
+    <string name="book_search_action">Pesquisar</string>
+    <string name="book_search_none">Nenhum resultado encontrado.</string>
+    <string name="book_font_decrease">Diminuir tamanho do texto</string>
+    <string name="book_font_increase">Aumentar tamanho do texto</string>
+    <string name="book_error_open_fb2">Não foi possível abrir o ficheiro FB2.</string>
+    <string name="book_error_open_file">Não foi possível abrir o ficheiro.</string>
+    <string name="book_error_empty_text">Não foi encontrado texto legível neste livro.</string>
 </resources>
