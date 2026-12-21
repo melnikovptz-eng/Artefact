@@ -63,11 +63,11 @@ open class MainActivity : ComponentActivity() {
     private val vm: AppViewModel by viewModels()
 
     /** Browse: any PDF a document provider offers, opened with write access when it allows. */
-    private val pickPdf = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let(vm::open) }
+    private val pickPdf = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let { if (isFb2(it)) openFb2(it) else vm.open(it) } }
 
     private var pickKind = FilePickKind.Open
     private val pickMany = registerForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris -> vm.onFilesPicked(pickKind, uris) }
-    private val pickOne = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> vm.onFilesPicked(pickKind, listOfNotNull(uri)) }
+    private val pickOne = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->\n        if (uri != null && pickKind == FilePickKind.Open && isFb2(uri)) openFb2(uri)\n        else vm.onFilesPicked(pickKind, listOfNotNull(uri))\n    }
 
     // Save a copy as the file's own type (#185): opened as a PDF save, the picker added ".pdf" to a Word
     // document's name and stored it as a PDF ("Report.docx.pdf"), which nothing could open
@@ -101,6 +101,26 @@ open class MainActivity : ComponentActivity() {
     private val pickTab = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         launchingPdfTabPicker = false
         vm.onFilesPicked(FilePickKind.PdfTab, listOfNotNull(uri))
+    }
+
+    /** FB2 has a dedicated text reader; do not send it to the PDF/office engine. */
+    private fun isFb2(uri: Uri): Boolean {
+        if (contentResolver.getType(uri)?.substringBefore(';') == "application/x-fictionbook+xml") return true
+        val displayName = runCatching {
+            contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)
+                ?.use { cursor ->
+                    if (cursor.moveToFirst()) cursor.getString(0) else null
+                }
+        }.getOrNull()
+        return displayName?.trim()?.endsWith(".fb2", ignoreCase = true) == true
+    }
+
+    private fun openFb2(uri: Uri) {
+        val intent = Intent(this, com.chethan616.clearpdf.books.Fb2ReaderActivity::class.java)
+            .setAction(Intent.ACTION_VIEW)
+            .setDataAndType(uri, "application/x-fictionbook+xml")
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        launchSafely { startActivity(intent) }
     }
 
     private fun requestPhoto(uri: Uri, note: Boolean) {
