@@ -99,7 +99,7 @@ private const val PanelRows = 20
  * A long press starts selecting.
  */
 @Composable
-fun FilesScreen(vm: AppViewModel, onBrowse: () -> Unit) {
+fun FilesScreen(vm: AppViewModel, onBrowse: () -> Unit, booksOnly: Boolean = false) {
     val c = clear
     val clean = vm.cleanAppearance
     var tab by rememberSaveable { mutableIntStateOf(0) }
@@ -108,7 +108,8 @@ fun FilesScreen(vm: AppViewModel, onBrowse: () -> Unit) {
     // the other way round: oldest first, or Z to A (#180)
     var reversed by rememberSaveable { mutableStateOf(false) }
     // narrowed to one kind of file from the ⋯ menu
-    var kind by rememberSaveable { mutableStateOf(com.chethan616.clearpdf.engine.DocumentTypes.Kind.All) }
+    var kind by rememberSaveable { mutableStateOf(if (booksOnly) com.chethan616.clearpdf.engine.DocumentTypes.Kind.Books else com.chethan616.clearpdf.engine.DocumentTypes.Kind.All) }
+    val selectedKind = if (booksOnly) com.chethan616.clearpdf.engine.DocumentTypes.Kind.Books else kind
     // another file type hides files that may be selected: the selection goes, as when the tab changes
     fun pickKind(k: com.chethan616.clearpdf.engine.DocumentTypes.Kind) {
         if (k != kind) vm.selectedFiles.clear()
@@ -150,7 +151,7 @@ fun FilesScreen(vm: AppViewModel, onBrowse: () -> Unit) {
         else -> vm.localRows()
     }.let { if (sortByName && query.isBlank()) it.sortedBy { r -> r.name.lowercase() } else it }
         .let { if (reversed && query.isBlank()) it.asReversed() else it }
-        .let { if (kind == com.chethan616.clearpdf.engine.DocumentTypes.Kind.All) it else it.filter { r -> com.chethan616.clearpdf.engine.DocumentTypes.kindOf(r.name) == kind } }
+        .let { if (selectedKind == com.chethan616.clearpdf.engine.DocumentTypes.Kind.All) it else it.filter { r -> com.chethan616.clearpdf.engine.DocumentTypes.kindOf(r.name) == selectedKind } }
 
     // a search left alone for a moment counts as one made
     LaunchedEffect(query) {
@@ -175,7 +176,7 @@ fun FilesScreen(vm: AppViewModel, onBrowse: () -> Unit) {
             if (vm.selectedFiles.isNotEmpty()) {
                 SelectionHeader(vm, recent = tab == 0) { confirmDelete = true }
             } else {
-                ScreenHeader(pluralStringResource(R.plurals.files_count, rows.size, rows.size), stringResource(R.string.home_tab_files),
+                ScreenHeader(pluralStringResource(R.plurals.files_count, rows.size, rows.size), stringResource(if (booksOnly) R.string.files_kind_books else R.string.home_tab_files),
                     onBack = { vm.homeTab = HomeTab.Home }, onWallpaper = !clean) {
                     com.chethan616.clearpdf.ui.glass.HeaderGlassButton(
                         onClick = { menuOpen = true }, label = stringResource(R.string.common_more_options),
@@ -186,7 +187,7 @@ fun FilesScreen(vm: AppViewModel, onBrowse: () -> Unit) {
         }
         item(key = "search") { SearchCapsule(query, { query = it }, clean, onSearch = { vm.addRecentSearch(query) }) }
         // the file types as chips under the search, so one kind can be picked without opening ⋯
-        item(key = "kinds") {
+        if (!booksOnly) item(key = "kinds") {
             androidx.compose.foundation.lazy.LazyRow(
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -217,7 +218,7 @@ fun FilesScreen(vm: AppViewModel, onBrowse: () -> Unit) {
             }
             // a file type picked from ⋯ and none of it here, though there are other files: say which
             // type, and offer them all again (it used to say "No recent files", or "No PDFs" for any type)
-            rows.isEmpty() && kind != com.chethan616.clearpdf.engine.DocumentTypes.Kind.All && !(tab == 2 && !vm.hasFileAccess) && !(tab == 2 && vm.scanning) -> {
+            rows.isEmpty() && selectedKind != com.chethan616.clearpdf.engine.DocumentTypes.Kind.All && !(tab == 2 && !vm.hasFileAccess) && !(tab == 2 && vm.scanning) -> {
                 item(key = "nokind") {
                     EmptyHero(
                         stringResource(noneOf(kind)),
@@ -278,7 +279,7 @@ fun FilesScreen(vm: AppViewModel, onBrowse: () -> Unit) {
             add(GlassMenuItem(stringResource(R.string.files_menu_reverse), LucideIcons.ArrowUpDown, section = sort, trail = com.chethan616.clearpdf.ui.glass.MenuTrail.Switch(reversed)) { reversed = !reversed })
             // show one kind of file: the one shown has a tick
             val type = stringResource(R.string.files_menu_type)
-            for (k in com.chethan616.clearpdf.engine.DocumentTypes.Kind.entries) {
+            if (!booksOnly) for (k in com.chethan616.clearpdf.engine.DocumentTypes.Kind.entries) {
                 add(GlassMenuItem(stringResource(k.label), if (k == kind) LucideIcons.Check else k.icon, section = type) { pickKind(k) })
             }
             val more = stringResource(R.string.files_menu_folders)
