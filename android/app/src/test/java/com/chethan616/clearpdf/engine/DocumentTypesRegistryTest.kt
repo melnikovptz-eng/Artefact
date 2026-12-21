@@ -2,6 +2,7 @@ package com.chethan616.clearpdf.engine
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class DocumentTypesRegistryTest {
@@ -33,7 +34,7 @@ class DocumentTypesRegistryTest {
             DocumentTypes.formatOf("Novel.FB2")?.capability,
         )
         org.junit.Assert.assertFalse(DocumentTypes.isOpenable("application/epub+zip", "Novel.epub"))
-        org.junit.Assert.assertFalse(DocumentTypes.isOpenable("application/x-fictionbook+xml", "Novel.fb2"))
+        assertTrue(DocumentTypes.isOpenable(DocumentTypes.FB2, "Novel.fb2"))
         assertNull(DocumentTypes.formatOf("unknown.filetype"))
     }
 
