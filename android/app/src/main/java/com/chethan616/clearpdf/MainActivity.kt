@@ -120,6 +120,11 @@ open class MainActivity : ComponentActivity() {
     }
 
     private fun openSupportedBook(uri: Uri) {
+        // OpenDocument grants persistable access; keep it so the Books list can reopen the same URI.
+        // External ACTION_VIEW grants are often temporary, so failure is expected and harmless.
+        runCatching {
+            contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
         val mime = contentResolver.getType(uri)?.substringBefore(';')?.lowercase()
         val displayName = runCatching {
             contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)
