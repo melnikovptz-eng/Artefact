@@ -212,6 +212,10 @@ fun SettingsButton(vm: AppViewModel) {
 @Composable
 fun FileListItem(vm: AppViewModel, r: FileRow, recent: Boolean, modifier: Modifier = Modifier) {
     val c = clear
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val bookProgress = if (com.chethan616.clearpdf.engine.DocumentTypes.kindOf(r.name) == com.chethan616.clearpdf.engine.DocumentTypes.Kind.Books) {
+        com.chethan616.clearpdf.books.BookProgress.percent(context, r.key)
+    } else null
     val selecting = vm.selectedFiles.isNotEmpty()
     val ticked = r.key in vm.selectedFiles
     // opening a file ends any typing (a search): its keyboard never stays up over the document (#145)
@@ -243,6 +247,12 @@ fun FileListItem(vm: AppViewModel, r: FileRow, recent: Boolean, modifier: Modifi
                 listOfNotNull(whenLabel(r.date), r.size.takeIf { it > 0 }?.let { formatSize(it) }).joinToString("  ·  "),
                 style = ClearType.Caption, color = if (vm.cleanAppearance && ticked) c.ink else c.inkSoft, maxLines = 1,
             )
+            if (bookProgress != null) {
+                Text(
+                    stringResource(R.string.book_progress_percent, bookProgress),
+                    style = ClearType.Caption, color = c.inkSoft, maxLines = 1,
+                )
+            }
         }
         if (selecting) {
             Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) {
