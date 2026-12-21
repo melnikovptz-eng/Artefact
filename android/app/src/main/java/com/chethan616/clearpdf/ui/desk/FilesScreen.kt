@@ -86,6 +86,7 @@ private fun noneOf(kind: com.chethan616.clearpdf.engine.DocumentTypes.Kind): Int
     com.chethan616.clearpdf.engine.DocumentTypes.Kind.Slides -> R.string.files_none_slides
     com.chethan616.clearpdf.engine.DocumentTypes.Kind.Sheets -> R.string.files_none_sheets
     com.chethan616.clearpdf.engine.DocumentTypes.Kind.Text -> R.string.files_none_text
+    com.chethan616.clearpdf.engine.DocumentTypes.Kind.Books -> R.string.files_none_books
     com.chethan616.clearpdf.engine.DocumentTypes.Kind.Images -> R.string.files_none_images
     com.chethan616.clearpdf.engine.DocumentTypes.Kind.MindMaps -> R.string.files_none_maps
 }
