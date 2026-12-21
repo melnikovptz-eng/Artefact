@@ -87,7 +87,7 @@ object DocumentTypes {
 
     /** The kind a file named [name] is. Registered office formats use the central format catalog. */
     fun kindOf(name: String): Kind {
-        val registered = formatOf(name)
+        val registered = formatOf(name)?.takeIf { it.capability != OfficeFormatRegistry.Capability.PLANNED }
         if (registered != null) {
             when (registered.family) {
                 OfficeFormatRegistry.Family.PDF -> return Kind.Pdf
