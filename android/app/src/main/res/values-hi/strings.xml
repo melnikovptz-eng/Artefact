@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_language">ऐप की भाषा</string>
+    <string name="settings_language_body">Word&amp;Office में दिखाई जाने वाली भाषा चुनें।</string>
+    <string name="settings_language_system">सिस्टम डिफ़ॉल्ट (%1$s)</string>
+    <string name="open_with">Word&amp;Office में खोलें</string>
+    <string name="common_cancel">रद्द करें</string>
+    <string name="common_save">सहेजें</string>
+    <string name="common_back">वापस</string>
+    <string name="home_tab_files">फ़ाइलें</string>
+    <string name="home_tab_tools">टूल</string>
+    <string name="home_settings">सेटिंग</string>
+    <string name="home_list_recent">हाल ही के</string>
+    <string name="home_list_starred">पसंदीदा</string>
+    <string name="home_list_on_device">डिवाइस पर</string>
+    <string name="home_open_file">फ़ाइल खोलें</string>
+</resources>
