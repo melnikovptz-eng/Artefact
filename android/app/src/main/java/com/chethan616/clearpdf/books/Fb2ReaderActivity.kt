@@ -26,6 +26,10 @@ import kotlinx.coroutines.withContext
 class Fb2ReaderActivity : ComponentActivity() {
 
     private lateinit var content: LinearLayout
+    private var readerText: TextView? = null
+    private var readerScroll: ScrollView? = null
+    private var bookUri: Uri? = null
+    private val readerPreferences by lazy { getSharedPreferences("fb2_reader", MODE_PRIVATE) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -40,6 +44,7 @@ class Fb2ReaderActivity : ComponentActivity() {
         }
         content.addView(progress, centeredParams())
         val uri = documentUri(intent)
+        bookUri = uri
         if (uri == null) {
             showError("Не удалось получить файл FB2.")
         } else {
@@ -68,6 +73,16 @@ class Fb2ReaderActivity : ComponentActivity() {
             text = "Книга FB2"
             textSize = 20f
             setPadding(dp(12), dp(8), 0, dp(8))
+        }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+        bar.addView(Button(this).apply {
+            text = "A−"
+            contentDescription = "Уменьшить размер текста"
+            setOnClickListener { changeFontSize(-1f) }
+        })
+        bar.addView(Button(this).apply {
+            text = "A+"
+            contentDescription = "Увеличить размер текста"
+            setOnClickListener { changeFontSize(1f) }
         })
         content.addView(bar)
     }
@@ -96,16 +111,23 @@ class Fb2ReaderActivity : ComponentActivity() {
                     })
                 }
                 val scroll = ScrollView(this@Fb2ReaderActivity)
-                scroll.addView(TextView(this@Fb2ReaderActivity).apply {
+                val textView = TextView(this@Fb2ReaderActivity).apply {
                     text = book.plainText.ifBlank { "В книге не найден текст для отображения." }
-                    textSize = 18f
+                    textSize = readerPreferences.getFloat("font_size", 18f)
                     setLineSpacing(dp(5).toFloat(), 1f)
                     setTextIsSelectable(true)
                     setPadding(0, 0, 0, dp(24))
-                })
+                }
+                readerText = textView
+                readerScroll = scroll
+                scroll.addView(textView)
                 content.addView(scroll, LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
                 ))
+                val positionKey = positionKey(uri)
+                scroll.post {
+                    scroll.scrollTo(0, readerPreferences.getInt(positionKey, 0))
+                }
                 if (book.paragraphs.isEmpty()) {
                     Toast.makeText(this@Fb2ReaderActivity, "Текст книги не найден", Toast.LENGTH_LONG).show()
                 }
@@ -123,6 +145,25 @@ class Fb2ReaderActivity : ComponentActivity() {
             setPadding(0, dp(24), 0, 0)
         })
     }
+
+    private fun changeFontSize(delta: Float) {
+        val textView = readerText ?: return
+        val newSize = (textView.textSize / resources.displayMetrics.scaledDensity + delta)
+            .coerceIn(12f, 32f)
+        textView.textSize = newSize
+        readerPreferences.edit().putFloat("font_size", newSize).apply()
+    }
+
+    override fun onPause() {
+        val uri = bookUri
+        val scroll = readerScroll
+        if (uri != null && scroll != null) {
+            readerPreferences.edit().putInt(positionKey(uri), scroll.scrollY).apply()
+        }
+        super.onPause()
+    }
+
+    private fun positionKey(uri: Uri): String = "position_" + uri.toString().hashCode()
 
     private fun centeredParams() = LinearLayout.LayoutParams(
         LinearLayout.LayoutParams.WRAP_CONTENT,
