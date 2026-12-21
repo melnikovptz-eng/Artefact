@@ -329,7 +329,7 @@
             android:exported="true"
             android:label="@string/quick_todo_name"
             android:launchMode="singleTask"
-            android:taskAffinity="com.chethan616.clearpdf.quicktodo"
+            android:taskAffinity="com.wordoffice.app.quicktodo"
             android:theme="@style/Theme.Artefact.Preview"
             android:windowSoftInputMode="adjustResize" />
 
@@ -339,7 +339,7 @@
             android:excludeFromRecents="true"
             android:exported="true"
             android:noHistory="true"
-            android:taskAffinity="com.chethan616.clearpdf.quickrelay"
+            android:taskAffinity="com.wordoffice.app.quickrelay"
             android:theme="@android:style/Theme.NoDisplay" />
 
         <service android:name=".engine.TrashCleanup" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="false" />
