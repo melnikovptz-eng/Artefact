@@ -9,6 +9,7 @@ package com.chethan616.clearpdf.engine
 object DocumentTypes {
     const val PDF = "application/pdf"
     const val FB2 = "application/x-fictionbook+xml"
+    const val EPUB = "application/epub+zip"
 
     /** Word documents, as pickers and other apps type them. */
     val WORD = arrayOf(
@@ -62,7 +63,7 @@ object DocumentTypes {
     val PICKABLE get() = OPENABLE + arrayOf("application/octet-stream", "text/xml", "application/xml")
 
     /** Everything the app opens. */
-    val OPENABLE = arrayOf(PDF, FB2) + WORD + SLIDES + SHEETS + TEXT + IMAGES + MIND_MAPS
+    val OPENABLE = arrayOf(PDF, FB2, EPUB) + WORD + SLIDES + SHEETS + TEXT + IMAGES + MIND_MAPS
 
     private val WORD_EXTENSIONS = setOf("docx", "docm", "dotx", "dotm", "doc", "dot", "odt", "ott", "rtf")
     private val SLIDE_EXTENSIONS = setOf("pptx", "pptm", "ppsx", "ppsm", "potx", "potm", "ppt", "pps", "pot")
@@ -124,14 +125,14 @@ object DocumentTypes {
     fun isMindMapName(name: String) = extension(name) in MAP_EXTENSIONS
 
     /** A name that keeps its own extension: an office document's, a picture's or a mind map's (anything else is a PDF). */
-    fun keepsExtension(name: String) = isOfficeName(name) || isImageName(name) || isMindMapName(name) || extension(name) == "fb2"
+    fun keepsExtension(name: String) = isOfficeName(name) || isImageName(name) || isMindMapName(name) || extension(name) == "fb2" || extension(name) == "epub"
 
     /** An office document's name (Word, slides or a workbook): it keeps its own extension. */
     fun isOfficeName(name: String) = extension(name).let { it in WORD_EXTENSIONS || it in SLIDE_EXTENSIONS || it in SHEET_EXTENSIONS || it in TEXT_EXTENSIONS }
 
     /** Whether a file of type [mime] named [name] is one the viewer opens. */
     fun isOpenable(mime: String?, name: String) =
-        mime == PDF || mime in WORD || mime in SLIDES || mime in SHEETS || mime in TEXT || mime in IMAGES || mime in MIND_MAPS || mime == FB2 || extension(name) == "pdf" || keepsExtension(name)
+        mime == PDF || mime in WORD || mime in SLIDES || mime in SHEETS || mime in TEXT || mime in IMAGES || mime in MIND_MAPS || mime == FB2 || mime == EPUB || extension(name) == "pdf" || keepsExtension(name)
 
     /** A file name without its extension, as documents are titled (`Report.docx` → `Report`). */
     fun title(name: String): String =
@@ -157,6 +158,7 @@ object DocumentTypes {
         "csv" -> "text/csv"
         "tsv" -> "text/tab-separated-values"
         "fb2" -> FB2
+        "epub" -> EPUB
         "txt" -> "text/plain"
         "md", "markdown" -> "text/markdown"
         "jpg", "jpeg" -> "image/jpeg"
