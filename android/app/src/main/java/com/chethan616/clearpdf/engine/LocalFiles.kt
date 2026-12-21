@@ -15,11 +15,11 @@ import com.chethan616.clearpdf.ui.notes.plainText
 import java.io.File
 import java.security.MessageDigest
 
-/** A PDF on the phone: where it is, its name, folder, size and when it was last changed. */
+/** A supported local file: its URI, name, folder, size and last modification time. */
 data class LocalPdf(val uri: Uri, val path: String?, val name: String, val folder: String, val size: Long, val modified: Long)
 
 /**
- * The PDFs in the folders the user has chosen for "On this device", and the ones PdfCraft saved
+ * The supported files in the folders the user has chosen for "On this device", and the ones Word&Office saved
  * itself (copies, scans, combined files in Downloads, which the media store shows an app without
  * any permission), newest first. Folders are picked with the system's folder picker (no access to
  * all files): the app keeps a lasting grant for each one and reads, saves, renames and deletes its
