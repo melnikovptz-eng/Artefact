@@ -1666,4 +1666,10 @@
     <string name="notes_completed_at">Выполнено: %1$s</string>
 
     <string name="book_progress_percent">Прочитано %1$d%%</string>
+    <string name="book_reader_epub_title">Книга EPUB</string>
+    <string name="book_search">Поиск</string>
+    <string name="book_search_close">Закрыть поиск</string>
+    <string name="book_search_hint">Найти в книге</string>
+    <string name="book_search_action">Найти</string>
+    <string name="book_search_none">Совпадений не найдено.</string>
 </resources>
