@@ -63,12 +63,12 @@ open class MainActivity : ComponentActivity() {
     private val vm: AppViewModel by viewModels()
 
     /** Browse: any PDF a document provider offers, opened with write access when it allows. */
-    private val pickPdf = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let { if (isFb2(it)) openFb2(it) else vm.open(it) } }
+    private val pickPdf = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let { if (isSupportedBook(it)) openSupportedBook(it) else vm.open(it) } }
 
     private var pickKind = FilePickKind.Open
     private val pickMany = registerForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris -> vm.onFilesPicked(pickKind, uris) }
     private val pickOne = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null && pickKind == FilePickKind.Open && isFb2(uri)) openFb2(uri)
+        if (uri != null && pickKind == FilePickKind.Open && isSupportedBook(uri)) openSupportedBook(uri)
         else vm.onFilesPicked(pickKind, listOfNotNull(uri))
     }
 
@@ -106,22 +106,34 @@ open class MainActivity : ComponentActivity() {
         vm.onFilesPicked(FilePickKind.PdfTab, listOfNotNull(uri))
     }
 
-    /** FB2 has a dedicated text reader; do not send it to the PDF/office engine. */
-    private fun isFb2(uri: Uri): Boolean {
-        if (contentResolver.getType(uri)?.substringBefore(';') == "application/x-fictionbook+xml") return true
+    /** Book formats have dedicated readers and must bypass the PDF/office document engine. */
+    private fun isSupportedBook(uri: Uri): Boolean {
+        val mime = contentResolver.getType(uri)?.substringBefore(';')?.lowercase()
+        if (mime == DocumentTypes.FB2 || mime == DocumentTypes.EPUB) return true
         val displayName = runCatching {
             contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)
                 ?.use { cursor ->
                     if (cursor.moveToFirst()) cursor.getString(0) else null
                 }
-        }.getOrNull()
-        return displayName?.trim()?.endsWith(".fb2", ignoreCase = true) == true
+        }.getOrNull()?.trim()?.lowercase()
+        return displayName?.endsWith(".fb2") == true || displayName?.endsWith(".epub") == true
     }
 
-    private fun openFb2(uri: Uri) {
-        val intent = Intent(this, com.chethan616.clearpdf.books.Fb2ReaderActivity::class.java)
+    private fun openSupportedBook(uri: Uri) {
+        val isEpub = contentResolver.getType(uri)?.substringBefore(';')?.lowercase() == DocumentTypes.EPUB ||
+            runCatching {
+                contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)
+                    ?.use { cursor -> cursor.moveToFirst() && cursor.getString(0)?.endsWith(".epub", true) == true }
+            }.getOrDefault(false)
+        val target = if (isEpub) {
+            com.chethan616.clearpdf.books.EpubReaderActivity::class.java
+        } else {
+            com.chethan616.clearpdf.books.Fb2ReaderActivity::class.java
+        }
+        val mime = if (isEpub) DocumentTypes.EPUB else DocumentTypes.FB2
+        val intent = Intent(this, target)
             .setAction(Intent.ACTION_VIEW)
-            .setDataAndType(uri, "application/x-fictionbook+xml")
+            .setDataAndType(uri, mime)
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         launchSafely { startActivity(intent) }
     }
