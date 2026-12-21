@@ -1665,4 +1665,5 @@
     <string name="notes_completion_unknown">Время выполнения неизвестно</string>
     <string name="notes_completed_at">Выполнено: %1$s</string>
 
+    <string name="book_progress_percent">Прочитано %1$d%%</string>
 </resources>
