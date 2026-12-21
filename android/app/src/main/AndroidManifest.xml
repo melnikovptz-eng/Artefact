@@ -157,9 +157,9 @@
                 <data android:scheme="content" />
                 <data android:scheme="file" />
                 <data android:mimeType="application/octet-stream" />
-                <data android:pathPattern=".*\\.epub" />
-                <data android:pathPattern=".*\\..*\\.epub" />
-                <data android:pathPattern=".*\\..*\\..*\\.epub" />
+                <data android:pathPattern=".*\.epub" />
+                <data android:pathPattern=".*\..*\.epub" />
+                <data android:pathPattern=".*\..*\..*\.epub" />
             </intent-filter>
             <intent-filter android:label="@string/open_with">
                 <action android:name="android.intent.action.SEND" />
