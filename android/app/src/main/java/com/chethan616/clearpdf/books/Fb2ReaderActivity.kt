@@ -176,7 +176,8 @@ class Fb2ReaderActivity : ComponentActivity() {
         super.onPause()
     }
 
-    private fun positionKey(uri: Uri): String = "position_" + MessageDigest.getInstance("SHA-256")\n        .digest(uri.toString().toByteArray(Charsets.UTF_8))\n        .joinToString("") { "%02x".format(it) }
+    private fun positionKey(uri: Uri): String = "position_" + BookProgress.stableKey(uri.toString())
+    private fun progressKey(uri: Uri): String = "progress_" + BookProgress.stableKey(uri.toString())
 
     private fun centeredParams() = LinearLayout.LayoutParams(
         LinearLayout.LayoutParams.WRAP_CONTENT,
