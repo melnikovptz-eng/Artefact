@@ -54,5 +54,7 @@ class DocumentTypesRegistryTest {
         assertEquals(DocumentTypes.Kind.Sheets, DocumentTypes.kindOf("Budget.xlsx"))
         assertEquals(DocumentTypes.Kind.Slides, DocumentTypes.kindOf("Pitch.pptx"))
         assertEquals(DocumentTypes.Kind.Text, DocumentTypes.kindOf("Notes.md"))
+        assertEquals(DocumentTypes.Kind.Books, DocumentTypes.kindOf("Novel.epub"))
+        assertEquals(DocumentTypes.Kind.Books, DocumentTypes.kindOf("Novel.fb2"))
     }
 }
