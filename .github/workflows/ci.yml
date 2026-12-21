@@ -6,7 +6,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, word-office]
   workflow_dispatch:
 
 permissions:
