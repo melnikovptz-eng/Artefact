@@ -14,4 +14,17 @@
     <string name="home_list_starred">お気に入り</string>
     <string name="home_list_on_device">デバイス内</string>
     <string name="home_open_file">ファイルを開く</string>
+    <string name="book_progress_percent">読了 %1$d%%</string>
+    <string name="book_reader_epub_title">EPUBの本</string>
+    <string name="book_reader_fb2_title">FB2の本</string>
+    <string name="book_search">検索</string>
+    <string name="book_search_close">検索を閉じる</string>
+    <string name="book_search_hint">本の中を検索</string>
+    <string name="book_search_action">検索</string>
+    <string name="book_search_none">一致する項目がありません。</string>
+    <string name="book_font_decrease">文字を小さくする</string>
+    <string name="book_font_increase">文字を大きくする</string>
+    <string name="book_error_open_fb2">FB2ファイルを開けませんでした。</string>
+    <string name="book_error_open_file">ファイルを開けませんでした。</string>
+    <string name="book_error_empty_text">この本に読み取れるテキストがありません。</string>
 </resources>
