@@ -1999,4 +1999,17 @@
     <string name="trash_expires">Se puede recuperar hasta el %1$s</string>
     <string name="trash_title_count">Eliminados recientemente (%1$d)</string>
     <string name="copy_choose_different_file">Elige otro archivo para guardar la copia.</string>
+    <string name="book_progress_percent">Leído %1$d%%</string>
+    <string name="book_reader_epub_title">Libro EPUB</string>
+    <string name="book_reader_fb2_title">Libro FB2</string>
+    <string name="book_search">Buscar</string>
+    <string name="book_search_close">Cerrar búsqueda</string>
+    <string name="book_search_hint">Buscar en el libro</string>
+    <string name="book_search_action">Buscar</string>
+    <string name="book_search_none">No se encontraron coincidencias.</string>
+    <string name="book_font_decrease">Reducir tamaño del texto</string>
+    <string name="book_font_increase">Aumentar tamaño del texto</string>
+    <string name="book_error_open_fb2">No se pudo abrir el archivo FB2.</string>
+    <string name="book_error_open_file">No se pudo abrir el archivo.</string>
+    <string name="book_error_empty_text">No se encontró texto legible en este libro.</string>
 </resources>
