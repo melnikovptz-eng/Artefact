@@ -48,6 +48,7 @@ import org.readium.r2.shared.util.http.DefaultHttpClient
 import org.readium.r2.shared.util.toAbsoluteUrl
 import org.readium.r2.streamer.PublicationOpener
 import org.readium.r2.streamer.parser.DefaultPublicationParser
+import java.security.MessageDigest
 
 /**
  * Offline EPUB reader using Readium 3.2.
@@ -246,7 +247,7 @@ class EpubReaderActivity : ComponentActivity() {
     private fun flattenToc(link: org.readium.r2.shared.publication.Link): List<org.readium.r2.shared.publication.Link> =
         listOf(link) + link.children.flatMap(::flattenToc)
 
-    private fun locatorKey(uri: Uri): String = "locator_" + uri.toString().hashCode()
+    private fun locatorKey(uri: Uri): String = "locator_" + MessageDigest.getInstance("SHA-256")\n        .digest(uri.toString().toByteArray(Charsets.UTF_8))\n        .joinToString("") { "%02x".format(it) }
 
     override fun onPause() {
         saveReadingPosition()
