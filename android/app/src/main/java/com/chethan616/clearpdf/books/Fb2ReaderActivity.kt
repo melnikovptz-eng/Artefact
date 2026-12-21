@@ -48,7 +48,7 @@ class Fb2ReaderActivity : ComponentActivity() {
         val uri = documentUri(intent)
         bookUri = uri
         if (uri == null) {
-            showError("Не удалось получить файл FB2.")
+            showError(getString(com.chethan616.clearpdf.R.string.book_error_open_fb2))
         } else {
             loadBook(uri)
         }
@@ -68,7 +68,7 @@ class Fb2ReaderActivity : ComponentActivity() {
             gravity = Gravity.CENTER_VERTICAL
         }
         bar.addView(Button(this).apply {
-            text = "Назад"
+            text = getString(com.chethan616.clearpdf.R.string.common_back)
             setOnClickListener { finish() }
         })
         bar.addView(TextView(this).apply {
@@ -83,12 +83,12 @@ class Fb2ReaderActivity : ComponentActivity() {
         })
         bar.addView(Button(this).apply {
             text = "A−"
-            contentDescription = "Уменьшить размер текста"
+            contentDescription = getString(com.chethan616.clearpdf.R.string.book_font_decrease)
             setOnClickListener { changeFontSize(-1f) }
         })
         bar.addView(Button(this).apply {
             text = "A+"
-            contentDescription = "Увеличить размер текста"
+            contentDescription = getString(com.chethan616.clearpdf.R.string.book_font_increase)
             setOnClickListener { changeFontSize(1f) }
         })
         content.addView(bar)
@@ -99,7 +99,7 @@ class Fb2ReaderActivity : ComponentActivity() {
             val result = withContext(Dispatchers.IO) {
                 runCatching {
                     contentResolver.openInputStream(uri)?.use(Fb2Parser::parse)
-                        ?: error("Не удалось открыть файл.")
+                        ?: error(getString(com.chethan616.clearpdf.R.string.book_error_open_file))
                 }
             }
             content.removeViews(1, (content.childCount - 1).coerceAtLeast(0))
@@ -119,7 +119,7 @@ class Fb2ReaderActivity : ComponentActivity() {
                 }
                 val scroll = ScrollView(this@Fb2ReaderActivity)
                 val textView = TextView(this@Fb2ReaderActivity).apply {
-                    text = book.plainText.ifBlank { "В книге не найден текст для отображения." }
+                    text = book.plainText.ifBlank { getString(com.chethan616.clearpdf.R.string.book_error_empty_text) }
                     textSize = readerPreferences.getFloat("font_size", 18f)
                     setLineSpacing(dp(5).toFloat(), 1f)
                     setTextIsSelectable(true)
@@ -147,7 +147,7 @@ class Fb2ReaderActivity : ComponentActivity() {
                     Toast.makeText(this@Fb2ReaderActivity, "Текст книги не найден", Toast.LENGTH_LONG).show()
                 }
             }.onFailure { error ->
-                showError(error.message ?: "Не удалось прочитать FB2.")
+                showError(error.message ?: getString(com.chethan616.clearpdf.R.string.book_error_open_fb2))
             }
         }
     }
@@ -185,7 +185,7 @@ class Fb2ReaderActivity : ComponentActivity() {
         val textView = readerText ?: return
         val scroll = readerScroll ?: return
         val content = textView.text
-        val current = textView.selectionEnd.takeIf { it >= 0 } ?: scroll.scrollY
+        val current = textView.selectionEnd.takeIf { it >= 0 }\n            ?: textView.layout?.getLineStart(textView.layout.getLineForVertical(scroll.scrollY))\n            ?: 0
         val found = content.indexOf(query, current.coerceAtLeast(0), ignoreCase = true)
             .takeIf { it >= 0 }
             ?: content.indexOf(query, ignoreCase = true)
