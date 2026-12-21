@@ -39,6 +39,12 @@ class DocumentTypesRegistryTest {
     }
 
     @Test
+    fun fb2KeepsItsExtensionAndMimeWhenSharedOrSaved() {
+        assertEquals(DocumentTypes.FB2, DocumentTypes.mimeOf("Novel.FB2"))
+        org.junit.Assert.assertTrue(DocumentTypes.keepsExtension("Novel.fb2"))
+    }
+
+    @Test
     fun activeFormatsResolveToTheirCorrectFileListKinds() {
         assertEquals(DocumentTypes.Kind.Word, DocumentTypes.kindOf("Report.docx"))
         assertEquals(DocumentTypes.Kind.Sheets, DocumentTypes.kindOf("Budget.xlsx"))
