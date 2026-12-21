@@ -10,8 +10,8 @@
   few, many). A string left out shows in English.
 -->
 <resources>
-    <string name="app_name" translatable="false">Artefact</string>
-    <string name="open_with">Open in Artefact</string>
+    <string name="app_name" translatable="false">Word&amp;Office</string>
+    <string name="open_with">Открыть в Word&amp;Office</string>
 
     <!-- Shared: buttons and words used on many screens -->
     <string name="common_ok">OK</string>
