@@ -41,7 +41,7 @@ class DocumentTypesRegistryTest {
     }
 
     @Test
-    fun fb2KeepsItsExtensionAndMimeWhenSharedOrSaved() {
+    fun bookFormatsKeepTheirExtensionAndMimeWhenSharedOrSaved() {
         assertEquals(DocumentTypes.FB2, DocumentTypes.mimeOf("Novel.FB2"))
         assertEquals(DocumentTypes.EPUB, DocumentTypes.mimeOf("Novel.EPUB"))
         org.junit.Assert.assertTrue(DocumentTypes.keepsExtension("Novel.fb2"))
