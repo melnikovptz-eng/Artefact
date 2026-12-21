@@ -5,11 +5,10 @@ import org.xmlpull.v1.XmlPullParser
 import java.io.InputStream
 
 /**
- * Small, defensive FictionBook 2 metadata and text extractor.
+ * Small, defensive FictionBook 2 metadata and text extractor used by the basic offline reader.
  *
- * This is deliberately not advertised as a full FB2 reader: binary images, stylesheets,
- * footnotes and page navigation need a dedicated reading UI. It provides the safe parsing
- * foundation for the planned Books feature without pretending the format is already openable.
+ * The current reader displays extracted text only. Binary images, stylesheets, footnotes,
+ * table of contents and reading-position persistence are not implemented yet.
  */
 object Fb2Parser {
 
