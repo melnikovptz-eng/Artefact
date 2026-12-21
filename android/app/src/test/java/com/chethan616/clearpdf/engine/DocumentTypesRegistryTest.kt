@@ -26,14 +26,15 @@ class DocumentTypesRegistryTest {
     @Test
     fun bookFormatsReportTheirActualReaderStatus() {
         assertEquals(
-            OfficeFormatRegistry.Capability.PLANNED,
+            OfficeFormatRegistry.Capability.VIEW,
             DocumentTypes.formatOf("Novel.EPUB")?.capability,
         )
         assertEquals(
             OfficeFormatRegistry.Capability.VIEW,
             DocumentTypes.formatOf("Novel.FB2")?.capability,
         )
-        org.junit.Assert.assertFalse(DocumentTypes.isOpenable("application/epub+zip", "Novel.epub"))
+        assertTrue(DocumentTypes.isOpenable(DocumentTypes.EPUB, "Novel.epub"))
+        assertTrue(DocumentTypes.EPUB in DocumentTypes.OPENABLE)
         assertTrue(DocumentTypes.isOpenable(DocumentTypes.FB2, "Novel.fb2"))
         assertTrue(DocumentTypes.FB2 in DocumentTypes.OPENABLE)
         assertNull(DocumentTypes.formatOf("unknown.filetype"))
@@ -42,7 +43,9 @@ class DocumentTypesRegistryTest {
     @Test
     fun fb2KeepsItsExtensionAndMimeWhenSharedOrSaved() {
         assertEquals(DocumentTypes.FB2, DocumentTypes.mimeOf("Novel.FB2"))
+        assertEquals(DocumentTypes.EPUB, DocumentTypes.mimeOf("Novel.EPUB"))
         org.junit.Assert.assertTrue(DocumentTypes.keepsExtension("Novel.fb2"))
+        org.junit.Assert.assertTrue(DocumentTypes.keepsExtension("Novel.epub"))
     }
 
     @Test
