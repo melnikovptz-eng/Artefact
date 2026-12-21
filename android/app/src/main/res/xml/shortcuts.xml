@@ -10,8 +10,7 @@
         android:shortcutShortLabel="@string/quick_todo_name">
         <intent
             android:action="android.intent.action.VIEW"
-            android:targetClass="com.chethan616.clearpdf.todo.QuickTodoRelay"
-            >
+            android:targetClass="com.chethan616.clearpdf.todo.QuickTodoRelay">
             <!-- by way of a relay: opened by the launcher itself, the panel sat over black (see QuickTodoRelay) -->
         </intent>
     </shortcut>
@@ -22,8 +21,7 @@
         android:shortcutShortLabel="@string/home_tab_files">
         <intent
             android:action="android.intent.action.MAIN"
-            android:targetClass="com.chethan616.clearpdf.MainActivity"
-            android:targetPackage="com.chethan616.clearpdf">
+            android:targetClass="com.chethan616.clearpdf.MainActivity">
             <extra android:name="com.chethan616.clearpdf.OPEN_FILES" android:value="true" />
         </intent>
     </shortcut>
