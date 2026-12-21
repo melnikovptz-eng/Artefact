@@ -2003,4 +2003,17 @@
     <string name="trash_expires">可恢复至 %1$s</string>
     <string name="trash_title_count">最近删除（%1$d）</string>
     <string name="copy_choose_different_file">请选择其他文件来保存副本。</string>
+    <string name="book_progress_percent">已读 %1$d%%</string>
+    <string name="book_reader_epub_title">EPUB 电子书</string>
+    <string name="book_reader_fb2_title">FB2 电子书</string>
+    <string name="book_search">搜索</string>
+    <string name="book_search_close">关闭搜索</string>
+    <string name="book_search_hint">在书中查找</string>
+    <string name="book_search_action">查找</string>
+    <string name="book_search_none">没有找到匹配项。</string>
+    <string name="book_font_decrease">缩小文字</string>
+    <string name="book_font_increase">放大文字</string>
+    <string name="book_error_open_fb2">无法打开 FB2 文件。</string>
+    <string name="book_error_open_file">无法打开文件。</string>
+    <string name="book_error_empty_text">本书中没有找到可阅读的文本。</string>
 </resources>
