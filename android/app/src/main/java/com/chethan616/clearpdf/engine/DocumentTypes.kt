@@ -131,8 +131,16 @@ object DocumentTypes {
     fun isOfficeName(name: String) = extension(name).let { it in WORD_EXTENSIONS || it in SLIDE_EXTENSIONS || it in SHEET_EXTENSIONS || it in TEXT_EXTENSIONS }
 
     /** Whether a file of type [mime] named [name] is one the viewer opens. */
-    fun isOpenable(mime: String?, name: String) =
-        mime == PDF || mime in WORD || mime in SLIDES || mime in SHEETS || mime in TEXT || mime in IMAGES || mime in MIND_MAPS || mime == FB2 || mime == EPUB || extension(name) == "pdf" || keepsExtension(name)
+    fun isOpenable(mime: String?, name: String): Boolean {
+        // MIME types are case-insensitive and providers may append parameters such as charset.
+        val normalizedMime = mime?.substringBefore(';')?.trim()?.lowercase()
+        return normalizedMime == PDF ||
+            normalizedMime in WORD || normalizedMime in SLIDES ||
+            normalizedMime in SHEETS || normalizedMime in TEXT ||
+            normalizedMime in IMAGES || normalizedMime in MIND_MAPS ||
+            normalizedMime == FB2 || normalizedMime == EPUB ||
+            extension(name) == "pdf" || keepsExtension(name)
+    }
 
     /** A file name without its extension, as documents are titled (`Report.docx` → `Report`). */
     fun title(name: String): String =
