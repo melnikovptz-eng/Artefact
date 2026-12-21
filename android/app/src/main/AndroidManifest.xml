@@ -9,10 +9,8 @@
         </intent>
     </queries>
 
-    <!-- No network permission, ever: Artefact works wholly on the device.
-
-         No storage permission: files come through the system's pickers (On this device lists the
-         folders the user picks), and what the app saves goes to Downloads through the media store -->
+    <!-- Local documents remain offline-first. Files are accessed through system pickers and
+         user-selected folders; INTERNET is reserved for explicit online catalogue actions. -->
 
     <!-- A library with no target SDK in its manifest (com.kyant.shapes) makes the build add these
          three on its own, as it does for apps written before Android 1.6. Artefact uses none of
@@ -43,10 +41,10 @@
         android:name=".ArtefactApplication"
         android:allowBackup="false"
         android:enableOnBackInvokedCallback="true"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@mipmap/word_office_icon"
         android:label="@string/app_name"
         android:requestLegacyExternalStorage="true"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:roundIcon="@mipmap/word_office_icon"
         android:supportsRtl="true"
         android:theme="@style/Theme.Artefact">
 
