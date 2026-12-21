@@ -120,11 +120,16 @@ open class MainActivity : ComponentActivity() {
     }
 
     private fun openSupportedBook(uri: Uri) {
-        val isEpub = contentResolver.getType(uri)?.substringBefore(';')?.lowercase() == DocumentTypes.EPUB ||
-            runCatching {
-                contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)
-                    ?.use { cursor -> cursor.moveToFirst() && cursor.getString(0)?.endsWith(".epub", true) == true }
-            }.getOrDefault(false)
+        val mime = contentResolver.getType(uri)?.substringBefore(';')?.lowercase()
+        val displayName = runCatching {
+            contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)
+                ?.use { cursor -> if (cursor.moveToFirst()) cursor.getString(0) else null }
+        }.getOrNull()
+        val isEpub = when (mime) {
+            DocumentTypes.EPUB -> true
+            DocumentTypes.FB2 -> false
+            else -> displayName?.endsWith(".epub", ignoreCase = true) == true
+        }
         val target = if (isEpub) {
             com.chethan616.clearpdf.books.EpubReaderActivity::class.java
         } else {
