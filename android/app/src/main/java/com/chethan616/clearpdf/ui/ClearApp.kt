@@ -195,7 +195,7 @@ private fun Shell(vm: AppViewModel, onBrowse: () -> Unit, onPickSignatureImage: 
         vm.openNote != null -> AuroraMoods.Note
         route == "page:Thoughts" -> AuroraMoods.Thoughts
         route == "page:Today" -> AuroraMoods.Today
-        vm.homeTab == HomeTab.Files -> AuroraMoods.Files
+        vm.homeTab == HomeTab.Files || vm.homeTab == HomeTab.Books -> AuroraMoods.Files
         vm.homeTab == HomeTab.Tools -> AuroraMoods.Tools
         else -> AuroraMoods.Desk
     }
@@ -220,6 +220,7 @@ private fun Shell(vm: AppViewModel, onBrowse: () -> Unit, onPickSignatureImage: 
                         r == "saved-links" -> com.chethan616.clearpdf.ui.desk.SavedLinksScreen(vm)
                         r.startsWith("note:") -> NoteEditor(vm, r.removePrefix("note:"))
                         r == HomeTab.Files.name -> FilesScreen(vm, onBrowse)
+                        r == HomeTab.Books.name -> FilesScreen(vm, onBrowse, booksOnly = true)
                         r == HomeTab.Tools.name -> ToolsScreen(vm)
                         r == "page:Today" -> com.chethan616.clearpdf.ui.home.TodayScreen(vm)
                         r == "page:Thoughts" -> com.chethan616.clearpdf.ui.home.ThoughtsScreen(vm, desk)
