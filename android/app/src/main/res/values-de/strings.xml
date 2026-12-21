@@ -1990,4 +1990,17 @@
     <string name="trash_expires">Wiederherstellbar bis %1$s</string>
     <string name="trash_title_count">Kürzlich gelöscht (%1$d)</string>
     <string name="copy_choose_different_file">Wähle eine andere Datei, um die Kopie zu speichern.</string>
+    <string name="book_progress_percent">%1$d%% gelesen</string>
+    <string name="book_reader_epub_title">EPUB-Buch</string>
+    <string name="book_reader_fb2_title">FB2-Buch</string>
+    <string name="book_search">Suchen</string>
+    <string name="book_search_close">Suche schließen</string>
+    <string name="book_search_hint">Im Buch suchen</string>
+    <string name="book_search_action">Finden</string>
+    <string name="book_search_none">Keine Treffer gefunden.</string>
+    <string name="book_font_decrease">Text verkleinern</string>
+    <string name="book_font_increase">Text vergrößern</string>
+    <string name="book_error_open_fb2">Die FB2-Datei konnte nicht geöffnet werden.</string>
+    <string name="book_error_open_file">Die Datei konnte nicht geöffnet werden.</string>
+    <string name="book_error_empty_text">In diesem Buch wurde kein lesbarer Text gefunden.</string>
 </resources>
