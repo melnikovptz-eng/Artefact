@@ -407,6 +407,8 @@ dependencies {
     implementation(libs.readium.shared)
     implementation(libs.readium.streamer)
     implementation(libs.readium.navigator)
+    implementation(libs.readium.navigator.web.reflowable)
+    implementation(libs.readium.navigator.web.fixedlayout)
     coreLibraryDesugaring(libs.desugar.jdk.libs)
 
     implementation("cz.adaptech.tesseract4android:tesseract4android:4.9.0")
