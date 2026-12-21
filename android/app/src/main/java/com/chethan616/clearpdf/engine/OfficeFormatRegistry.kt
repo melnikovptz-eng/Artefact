@@ -58,7 +58,7 @@ object OfficeFormatRegistry {
             Family.PRESENTATIONS, Capability.VIEW, "Просмотр; полноценное редактирование слайдов ещё не реализовано."),
         Format("epub", setOf("application/epub+zip"), Family.BOOKS, Capability.PLANNED,
             "Планируется отдельный интерфейс чтения на базе Readium."),
-        Format("fb2", setOf("application/x-fictionbook+xml", "application/xml"), Family.BOOKS,
+        Format("fb2", setOf("application/x-fictionbook+xml"), Family.BOOKS,
             Capability.PLANNED, "Требуется подключить и проверить FB2-парсер."),
         Format("txt", setOf("text/plain"), Family.TEXT, Capability.EDIT,
             "Создание и редактирование обычного текста."),
