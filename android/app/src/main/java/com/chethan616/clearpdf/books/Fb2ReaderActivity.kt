@@ -185,7 +185,9 @@ class Fb2ReaderActivity : ComponentActivity() {
         val textView = readerText ?: return
         val scroll = readerScroll ?: return
         val content = textView.text
-        val current = textView.selectionEnd.takeIf { it >= 0 }\n            ?: textView.layout?.getLineStart(textView.layout.getLineForVertical(scroll.scrollY))\n            ?: 0
+        val current = textView.selectionEnd.takeIf { it >= 0 }
+            ?: textView.layout?.getLineStart(textView.layout.getLineForVertical(scroll.scrollY))
+            ?: 0
         val found = content.indexOf(query, current.coerceAtLeast(0), ignoreCase = true)
             .takeIf { it >= 0 }
             ?: content.indexOf(query, ignoreCase = true)
