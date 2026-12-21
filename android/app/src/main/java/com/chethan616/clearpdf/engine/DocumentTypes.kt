@@ -1,10 +1,9 @@
 package com.chethan616.clearpdf.engine
 
 /**
- * The kinds of file Artefact opens: PDFs, word-processor documents read by the Word engine
- * (.docx, .doc, .odt, .rtf), presentations read by the slides engine (.pptx) and workbooks read
- * by the sheets engine (.xlsx, .xlsb, .ods, .csv). The engine tells them apart by their bytes; these lists are for the
- * system's pickers, file lists and names, which go by type and extension.
+ * The kinds of files Word&Office opens: PDFs, office documents, spreadsheets, presentations,
+ * plain text, images, mind maps, and books (EPUB/FB2). The engine tells formats apart by their
+ * contents; these lists are for system pickers, file lists and names, which use MIME types/extensions.
  */
 object DocumentTypes {
     const val PDF = "application/pdf"
