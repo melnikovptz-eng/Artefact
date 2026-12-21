@@ -1981,4 +1981,17 @@
     <string name="trash_expires">Recuperabile fino al %1$s</string>
     <string name="trash_title_count">Eliminati di recente (%1$d)</string>
     <string name="copy_choose_different_file">Scegli un altro file in cui salvare la copia.</string>
+    <string name="book_progress_percent">Letto %1$d%%</string>
+    <string name="book_reader_epub_title">Libro EPUB</string>
+    <string name="book_reader_fb2_title">Libro FB2</string>
+    <string name="book_search">Cerca</string>
+    <string name="book_search_close">Chiudi ricerca</string>
+    <string name="book_search_hint">Cerca nel libro</string>
+    <string name="book_search_action">Cerca</string>
+    <string name="book_search_none">Nessuna corrispondenza trovata.</string>
+    <string name="book_font_decrease">Riduci dimensione testo</string>
+    <string name="book_font_increase">Aumenta dimensione testo</string>
+    <string name="book_error_open_fb2">Impossibile aprire il file FB2.</string>
+    <string name="book_error_open_file">Impossibile aprire il file.</string>
+    <string name="book_error_empty_text">Nessun testo leggibile trovato in questo libro.</string>
 </resources>
