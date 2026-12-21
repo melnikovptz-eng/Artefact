@@ -4210,7 +4210,7 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
     /** The app's version, as the About page shows it. */
     val appVersion: String = runCatching { app.packageManager.getPackageInfo(app.packageName, 0).versionName }.getOrNull() ?: "?"
 
-    /** Look for the PDFs on the phone (at most every half minute unless [force]d). */
+    /** Look for supported local documents and books (at most every half minute unless [force]d). */
     fun scanLocal(force: Boolean = false) {
         hasFileAccess = com.chethan616.clearpdf.engine.LocalFiles.hasAccess(getApplication())
         val now = System.currentTimeMillis()
@@ -4236,7 +4236,7 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
         return com.chethan616.clearpdf.engine.LocalFiles.folders(app).map { it to com.chethan616.clearpdf.engine.LocalFiles.folderName(app, it) }
     }
 
-    /** A folder chosen in the picker: list its PDFs from now on. */
+    /** A folder chosen in the picker: list its supported documents and books from now on. */
     fun addLocalFolder(tree: Uri) {
         com.chethan616.clearpdf.engine.LocalFiles.addFolder(getApplication(), tree)
         hasFileAccess = com.chethan616.clearpdf.engine.LocalFiles.hasAccess(getApplication())
