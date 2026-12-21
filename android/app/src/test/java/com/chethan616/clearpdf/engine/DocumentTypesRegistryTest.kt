@@ -35,6 +35,7 @@ class DocumentTypesRegistryTest {
         )
         org.junit.Assert.assertFalse(DocumentTypes.isOpenable("application/epub+zip", "Novel.epub"))
         assertTrue(DocumentTypes.isOpenable(DocumentTypes.FB2, "Novel.fb2"))
+        assertTrue(DocumentTypes.FB2 in DocumentTypes.OPENABLE)
         assertNull(DocumentTypes.formatOf("unknown.filetype"))
     }
 
