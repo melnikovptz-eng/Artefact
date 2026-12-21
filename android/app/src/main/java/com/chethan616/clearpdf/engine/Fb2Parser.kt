@@ -35,7 +35,6 @@ object Fb2Parser {
         var inBookTitle = false
         var inAuthor = false
         var inParagraph = false
-        var inParagraphTitle = false
         var authorFirst = ""
         var authorMiddle = ""
         var authorLast = ""
@@ -80,7 +79,6 @@ object Fb2Parser {
                     "subtitle" -> if (inBody) {
                         if (inParagraph) flushParagraph()
                         inParagraph = true
-                        inParagraphTitle = true
                     }
                 }
                 XmlPullParser.TEXT, XmlPullParser.CDSECT -> {
@@ -100,7 +98,6 @@ object Fb2Parser {
                     "description" -> inDescription = false
                     "p", "v", "subtitle" -> if (inParagraph) {
                         flushParagraph()
-                        inParagraphTitle = false
                     }
                     "body" -> {
                         if (inParagraph) flushParagraph()
