@@ -16,7 +16,6 @@ import com.chethan616.clearpdf.engine.Fb2Parser
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.security.MessageDigest
 
 /**
  * Minimal offline FB2 reading screen.
@@ -167,7 +166,12 @@ class Fb2ReaderActivity : ComponentActivity() {
         val uri = bookUri
         val scroll = readerScroll
         if (uri != null && scroll != null) {
-            readerPreferences.edit().putInt(positionKey(uri), scroll.scrollY).apply()
+            val maxScroll = (scroll.getChildAt(0)?.height ?: 0) - scroll.height
+            val progress = if (maxScroll > 0) (scroll.scrollY.toFloat() / maxScroll).coerceIn(0f, 1f) else 0f
+            readerPreferences.edit()
+                .putInt(positionKey(uri), scroll.scrollY)
+                .putFloat(progressKey(uri), progress)
+                .apply()
         }
         super.onPause()
     }
