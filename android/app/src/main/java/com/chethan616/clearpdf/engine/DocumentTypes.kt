@@ -136,7 +136,7 @@ object DocumentTypes {
 
     /** A file name without its extension, as documents are titled (`Report.docx` → `Report`). */
     fun title(name: String): String =
-        if (keepsExtension(name)) name.substringBeforeLast('.') else name.removeSuffix(".pdf").removeSuffix(".PDF")
+        if (keepsExtension(name) || extension(name) == "pdf") name.substringBeforeLast('.') else name
 
     /** The type to hand another app a file named [name] as. */
     fun mimeOf(name: String): String = when (extension(name)) {
