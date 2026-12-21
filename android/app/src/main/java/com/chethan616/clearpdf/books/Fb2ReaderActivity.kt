@@ -1,10 +1,12 @@
 package com.chethan616.clearpdf.books
 
+import android.app.AlertDialog
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.Gravity
 import android.widget.Button
+import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.ScrollView
@@ -70,10 +72,15 @@ class Fb2ReaderActivity : ComponentActivity() {
             setOnClickListener { finish() }
         })
         bar.addView(TextView(this).apply {
-            text = "Книга FB2"
+            text = getString(com.chethan616.clearpdf.R.string.book_reader_fb2_title)
             textSize = 20f
             setPadding(dp(12), dp(8), 0, dp(8))
         }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+        bar.addView(Button(this).apply {
+            text = getString(com.chethan616.clearpdf.R.string.book_search)
+            contentDescription = getString(com.chethan616.clearpdf.R.string.book_search)
+            setOnClickListener { showSearchDialog() }
+        })
         bar.addView(Button(this).apply {
             text = "A−"
             contentDescription = "Уменьшить размер текста"
@@ -152,6 +159,46 @@ class Fb2ReaderActivity : ComponentActivity() {
             textSize = 16f
             setPadding(0, dp(24), 0, 0)
         })
+    }
+
+    private fun showSearchDialog() {
+        val input = EditText(this).apply {
+            hint = getString(com.chethan616.clearpdf.R.string.book_search_hint)
+            setSingleLine(true)
+            setText(readerPreferences.getString("last_search", "").orEmpty())
+        }
+        AlertDialog.Builder(this)
+            .setTitle(getString(com.chethan616.clearpdf.R.string.book_search))
+            .setView(input)
+            .setPositiveButton(getString(com.chethan616.clearpdf.R.string.book_search_action)) { _, _ ->
+                val query = input.text.toString().trim()
+                if (query.isNotEmpty()) {
+                    readerPreferences.edit().putString("last_search", query).apply()
+                    findText(query)
+                }
+            }
+            .setNegativeButton(getString(com.chethan616.clearpdf.R.string.common_cancel), null)
+            .show()
+    }
+
+    private fun findText(query: String) {
+        val textView = readerText ?: return
+        val scroll = readerScroll ?: return
+        val content = textView.text
+        val current = textView.selectionEnd.takeIf { it >= 0 } ?: scroll.scrollY
+        val found = content.indexOf(query, current.coerceAtLeast(0), ignoreCase = true)
+            .takeIf { it >= 0 }
+            ?: content.indexOf(query, ignoreCase = true)
+        if (found < 0) {
+            Toast.makeText(this, getString(com.chethan616.clearpdf.R.string.book_search_none), Toast.LENGTH_SHORT).show()
+            return
+        }
+        textView.post {
+            val layout = textView.layout ?: return@post
+            val line = layout.getLineForOffset(found)
+            scroll.smoothScrollTo(0, layout.getLineTop(line))
+            textView.setSelection(found, (found + query.length).coerceAtMost(textView.length()))
+        }
     }
 
     private fun changeFontSize(delta: Float) {
