@@ -2036,4 +2036,17 @@
     <string name="copy_choose_different_file">Kopyayı kaydetmek için farklı bir dosya seçin.</string>
     <string name="toolbar_eraser_size">Silgi boyutu</string>
     <string name="toolbar_eraser_radius_pt">Yarıçap: %1$d pt</string>
+    <string name="book_progress_percent">%1$d%% okundu</string>
+    <string name="book_reader_epub_title">EPUB kitabı</string>
+    <string name="book_reader_fb2_title">FB2 kitabı</string>
+    <string name="book_search">Ara</string>
+    <string name="book_search_close">Aramayı kapat</string>
+    <string name="book_search_hint">Kitapta ara</string>
+    <string name="book_search_action">Bul</string>
+    <string name="book_search_none">Eşleşme bulunamadı.</string>
+    <string name="book_font_decrease">Metin boyutunu küçült</string>
+    <string name="book_font_increase">Metin boyutunu büyüt</string>
+    <string name="book_error_open_fb2">FB2 dosyası açılamadı.</string>
+    <string name="book_error_open_file">Dosya açılamadı.</string>
+    <string name="book_error_empty_text">Bu kitapta okunabilir metin bulunamadı.</string>
 </resources>
