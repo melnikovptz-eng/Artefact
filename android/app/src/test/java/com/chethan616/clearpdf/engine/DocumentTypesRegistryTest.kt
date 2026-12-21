@@ -49,6 +49,16 @@ class DocumentTypesRegistryTest {
     }
 
     @Test
+    fun pdfTitlesRemoveExtensionsWithoutCaseSensitivity() {
+        assertEquals("Report", DocumentTypes.title("Report.pdf"))
+        assertEquals("Report", DocumentTypes.title("Report.PDF"))
+        assertEquals("Report", DocumentTypes.title("Report.Pdf"))
+        assertEquals("Report.final", DocumentTypes.title("Report.final.PdF"))
+        assertEquals("Report.docx", DocumentTypes.title("Report.docx"))
+        assertEquals("Untitled", DocumentTypes.title("Untitled"))
+    }
+
+    @Test
     fun activeFormatsResolveToTheirCorrectFileListKinds() {
         assertEquals(DocumentTypes.Kind.Word, DocumentTypes.kindOf("Report.docx"))
         assertEquals(DocumentTypes.Kind.Sheets, DocumentTypes.kindOf("Budget.xlsx"))
