@@ -1,0 +1,134 @@
+package com.chethan616.clearpdf.books
+
+import android.content.Intent
+import android.net.Uri
+import android.os.Bundle
+import android.view.Gravity
+import android.view.View
+import android.widget.Button
+import android.widget.LinearLayout
+import android.widget.ProgressBar
+import android.widget.ScrollView
+import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.ComponentActivity
+import androidx.lifecycle.lifecycleScope
+import com.chethan616.clearpdf.engine.Fb2Parser
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+/**
+ * Minimal offline FB2 reading screen.
+ *
+ * The current parser extracts the book metadata and readable text. This screen intentionally
+ * does not claim support for FB2 binary images, footnotes, stylesheets or advanced navigation.
+ */
+class Fb2ReaderActivity : ComponentActivity() {
+
+    private lateinit var content: LinearLayout
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(20), dp(12), dp(20), dp(24))
+        }
+        setContentView(content)
+        addToolbar()
+        val progress = ProgressBar(this).apply {
+            isIndeterminate = true
+        }
+        content.addView(progress, centeredParams())
+        val uri = documentUri(intent)
+        if (uri == null) {
+            showError("Не удалось получить файл FB2.")
+        } else {
+            loadBook(uri)
+        }
+    }
+
+    private fun documentUri(source: Intent): Uri? = when (source.action) {
+        Intent.ACTION_VIEW -> source.data
+        Intent.ACTION_SEND -> androidx.core.content.IntentCompat.getParcelableExtra(
+            source, Intent.EXTRA_STREAM, Uri::class.java
+        )
+        else -> source.data
+    }
+
+    private fun addToolbar() {
+        val bar = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        bar.addView(Button(this).apply {
+            text = "Назад"
+            setOnClickListener { finish() }
+        })
+        bar.addView(TextView(this).apply {
+            text = "Книга FB2"
+            textSize = 20f
+            setPadding(dp(12), dp(8), 0, dp(8))
+        })
+        content.addView(bar)
+    }
+
+    private fun loadBook(uri: Uri) {
+        lifecycleScope.launch {
+            val result = withContext(Dispatchers.IO) {
+                runCatching {
+                    contentResolver.openInputStream(uri)?.use(Fb2Parser::parse)
+                        ?: error("Не удалось открыть файл.")
+                }
+            }
+            content.removeViews(1, (content.childCount - 1).coerceAtLeast(0))
+            result.onSuccess { book ->
+                content.addView(TextView(this@Fb2ReaderActivity).apply {
+                    text = book.title
+                    textSize = 25f
+                    setPadding(0, dp(18), 0, dp(8))
+                })
+                if (book.author.isNotBlank()) {
+                    content.addView(TextView(this@Fb2ReaderActivity).apply {
+                        text = book.author
+                        textSize = 15f
+                        alpha = 0.72f
+                        setPadding(0, 0, 0, dp(20))
+                    })
+                }
+                val scroll = ScrollView(this@Fb2ReaderActivity)
+                scroll.addView(TextView(this@Fb2ReaderActivity).apply {
+                    text = book.plainText.ifBlank { "В книге не найден текст для отображения." }
+                    textSize = 18f
+                    setLineSpacing(dp(5).toFloat(), 1f)
+                    setTextIsSelectable(true)
+                    setPadding(0, 0, 0, dp(24))
+                })
+                content.addView(scroll, LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
+                ))
+                if (book.paragraphs.isEmpty()) {
+                    Toast.makeText(this@Fb2ReaderActivity, "Текст книги не найден", Toast.LENGTH_LONG).show()
+                }
+            }.onFailure { error ->
+                showError(error.message ?: "Не удалось прочитать FB2.")
+            }
+        }
+    }
+
+    private fun showError(message: String) {
+        content.removeViews(1, (content.childCount - 1).coerceAtLeast(0))
+        content.addView(TextView(this).apply {
+            text = message
+            textSize = 16f
+            setPadding(0, dp(24), 0, 0)
+        })
+    }
+
+    private fun centeredParams() = LinearLayout.LayoutParams(
+        LinearLayout.LayoutParams.WRAP_CONTENT,
+        LinearLayout.LayoutParams.WRAP_CONTENT
+    ).apply { gravity = Gravity.CENTER }
+
+    private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
+}
