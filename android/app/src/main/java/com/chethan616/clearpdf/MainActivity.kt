@@ -67,7 +67,10 @@ open class MainActivity : ComponentActivity() {
 
     private var pickKind = FilePickKind.Open
     private val pickMany = registerForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris -> vm.onFilesPicked(pickKind, uris) }
-    private val pickOne = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->\n        if (uri != null && pickKind == FilePickKind.Open && isFb2(uri)) openFb2(uri)\n        else vm.onFilesPicked(pickKind, listOfNotNull(uri))\n    }
+    private val pickOne = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null && pickKind == FilePickKind.Open && isFb2(uri)) openFb2(uri)
+        else vm.onFilesPicked(pickKind, listOfNotNull(uri))
+    }
 
     // Save a copy as the file's own type (#185): opened as a PDF save, the picker added ".pdf" to a Word
     // document's name and stored it as a PDF ("Report.docx.pdf"), which nothing could open
