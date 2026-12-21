@@ -1770,6 +1770,7 @@
     <string name="files_none_slides">No presentations</string>
     <string name="files_none_sheets">No spreadsheets</string>
     <string name="files_none_text">No text files</string>
+    <string name="files_none_books">No books</string>
     <string name="files_none_images">No pictures</string>
     <string name="files_none_maps">No mind maps</string>
     <string name="files_none_kind_recent">None of your recent files are this type.</string>
