@@ -43,6 +43,25 @@ class OfficeFormatRegistryTest {
     }
 
     @Test
+    fun registeredExtensionsAndMimeTypesAreUnique() {
+        val formats = OfficeFormatRegistry.all()
+        assertEquals(formats.size, formats.map { it.extension }.toSet().size)
+        val mimeTypes = formats.flatMap { it.mimeTypes }
+        assertEquals(mimeTypes.size, mimeTypes.toSet().size)
+    }
+
+    @Test
+    fun plannedFormatsAreNotReportedAsEditableOrViewable() {
+        assertTrue(OfficeFormatRegistry.plannedFormats().all {
+            it.capability == OfficeFormatRegistry.Capability.PLANNED
+        })
+        assertTrue(OfficeFormatRegistry.all().none {
+            it.capability == OfficeFormatRegistry.Capability.PLANNED &&
+                it in OfficeFormatRegistry.editableFormats()
+        })
+    }
+
+    @Test
     fun editableListContainsOnlyFormatsMarkedEditable() {
         assertTrue(OfficeFormatRegistry.editableFormats().all { it.capability == OfficeFormatRegistry.Capability.EDIT })
         assertTrue(OfficeFormatRegistry.editableFormats().any { it.extension == "docx" })
