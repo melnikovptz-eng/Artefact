@@ -1521,4 +1521,17 @@
     <string name="trash_expires">Có thể khôi phục đến %1$s</string>
     <string name="trash_title_count">Đã xóa gần đây (%1$d)</string>
     <string name="copy_choose_different_file">Chọn một tệp khác để lưu bản sao.</string>
+    <string name="book_progress_percent">Đã đọc %1$d%%</string>
+    <string name="book_reader_epub_title">Sách EPUB</string>
+    <string name="book_reader_fb2_title">Sách FB2</string>
+    <string name="book_search">Tìm kiếm</string>
+    <string name="book_search_close">Đóng tìm kiếm</string>
+    <string name="book_search_hint">Tìm trong sách</string>
+    <string name="book_search_action">Tìm</string>
+    <string name="book_search_none">Không tìm thấy kết quả.</string>
+    <string name="book_font_decrease">Giảm cỡ chữ</string>
+    <string name="book_font_increase">Tăng cỡ chữ</string>
+    <string name="book_error_open_fb2">Không thể mở tệp FB2.</string>
+    <string name="book_error_open_file">Không thể mở tệp.</string>
+    <string name="book_error_empty_text">Không tìm thấy văn bản có thể đọc trong sách này.</string>
 </resources>
