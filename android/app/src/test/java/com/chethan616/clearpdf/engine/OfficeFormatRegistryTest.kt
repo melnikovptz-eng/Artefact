@@ -24,6 +24,18 @@ class OfficeFormatRegistryTest {
     }
 
     @Test
+    fun normalizesMimeTypeCaseAndParameters() {
+        assertEquals("txt", OfficeFormatRegistry.byMimeType("TEXT/PLAIN; charset=utf-8")?.extension)
+        assertEquals("csv", OfficeFormatRegistry.byMimeType(" text/csv ")?.extension)
+    }
+
+    @Test
+    fun doesNotTreatGenericXmlAsAnFb2Identifier() {
+        assertNull(OfficeFormatRegistry.byMimeType("application/xml"))
+        assertEquals("fb2", OfficeFormatRegistry.byMimeType("application/x-fictionbook+xml")?.extension)
+    }
+
+    @Test
     fun doesNotPretendPlannedFormatsAreAlreadyAvailable() {
         assertEquals(OfficeFormatRegistry.Capability.PLANNED, OfficeFormatRegistry.byExtension("Novel.epub")?.capability)
         assertEquals(OfficeFormatRegistry.Capability.PLANNED, OfficeFormatRegistry.byExtension("Novel.fb2")?.capability)
@@ -35,5 +47,6 @@ class OfficeFormatRegistryTest {
         assertTrue(OfficeFormatRegistry.editableFormats().any { it.extension == "docx" })
         assertTrue(OfficeFormatRegistry.editableFormats().any { it.extension == "xlsx" })
         assertNull(OfficeFormatRegistry.byExtension("unknown.bin"))
+        assertNull(OfficeFormatRegistry.byMimeType(null))
     }
 }
