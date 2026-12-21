@@ -272,7 +272,7 @@ android {
     ndkVersion = "29.0.14206865"
 
     defaultConfig {
-        applicationId = "com.chethan616.clearpdf"
+        applicationId = "com.wordoffice.app"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         minSdk = minApi
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
