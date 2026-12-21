@@ -59,6 +59,18 @@ class DocumentTypesRegistryTest {
     }
 
     @Test
+    fun openableMimeTypesIgnoreCaseWhitespaceAndParameters() {
+        assertTrue(DocumentTypes.isOpenable(" APPLICATION/PDF; charset=binary ", "report"))
+        assertTrue(DocumentTypes.isOpenable(
+            "APPLICATION/VND.OPENXMLFORMATS-OFFICEDOCUMENT.WORDPROCESSINGML.DOCUMENT",
+            "report",
+        ))
+        assertTrue(DocumentTypes.isOpenable("TEXT/CSV; charset=utf-8", "data"))
+        assertTrue(DocumentTypes.isOpenable("IMAGE/PNG", "picture"))
+        assertTrue(!DocumentTypes.isOpenable("application/x-unknown", "unknown.bin"))
+    }
+
+    @Test
     fun activeFormatsResolveToTheirCorrectFileListKinds() {
         assertEquals(DocumentTypes.Kind.Word, DocumentTypes.kindOf("Report.docx"))
         assertEquals(DocumentTypes.Kind.Sheets, DocumentTypes.kindOf("Budget.xlsx"))
