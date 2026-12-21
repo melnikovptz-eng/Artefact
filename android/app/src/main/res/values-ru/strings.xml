@@ -1672,4 +1672,10 @@
     <string name="book_search_hint">Найти в книге</string>
     <string name="book_search_action">Найти</string>
     <string name="book_search_none">Совпадений не найдено.</string>
+    <string name="book_reader_fb2_title">Книга FB2</string>
+    <string name="book_font_decrease">Уменьшить размер текста</string>
+    <string name="book_font_increase">Увеличить размер текста</string>
+    <string name="book_error_open_fb2">Не удалось открыть файл FB2.</string>
+    <string name="book_error_open_file">Не удалось открыть файл.</string>
+    <string name="book_error_empty_text">В книге не найден текст для отображения.</string>
 </resources>
