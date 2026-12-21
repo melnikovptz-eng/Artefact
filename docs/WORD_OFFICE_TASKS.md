@@ -164,3 +164,11 @@ Word&Office — автономное Android-приложение для раб�
 - PR для проверки открыт: #1, draft, base `main`, head `word-office`. Ничего не слито в `main`.
 - Следующее обязательное действие владельца репозитория: открыть Settings → Actions → General и разрешить Actions для репозитория; затем открыть Actions → CI и запустить workflow вручную (workflow_dispatch) либо повторно отправить commit в `word-office`. После появления run — исправить конкретные ошибки сборки и забрать artifact `debug-apk`.
 - Статус APK остаётся NOT BUILT. Не считать задачу завершённой до появления артефакта и проверки установки.
+
+
+### 2026-12-21 — Повторная проверка CI и исправления компиляции
+
+- После разрешения GitHub Actions автоматически появились CI runs для push и pull_request на ветке `word-office` (head `625844b8ed0dbda508b7f2b11f268ccf054e69e7`).
+- Исправлен конфликт повторного объявления локальной переменной `mime` в `MainActivity.openSupportedBook`: MIME для intent теперь хранится в `bookMime`. Коммит: `747edd6b05fe01f6530f24c846eb56e8cc3cf13a`.
+- Заменена ссылка на отсутствующую иконку `LucideIcons.BookOpen` в категории книг на существующую `LucideIcons.FileText`. Коммит: `625844b8ed0dbda508b7f2b11f268ccf054e69e7`.
+- CI на новом HEAD создан и выполняется; на момент записи установка Rust ещё выполнялась. Итог Android build/unit tests и Rust tests пока не подтверждён; APK не объявляется готовым.
