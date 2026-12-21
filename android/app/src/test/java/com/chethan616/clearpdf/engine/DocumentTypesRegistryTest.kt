@@ -23,13 +23,13 @@ class DocumentTypesRegistryTest {
     }
 
     @Test
-    fun plannedBookFormatsAreVisibleInCatalogButNotOfferedAsOpenable() {
+    fun bookFormatsReportTheirActualReaderStatus() {
         assertEquals(
             OfficeFormatRegistry.Capability.PLANNED,
             DocumentTypes.formatOf("Novel.EPUB")?.capability,
         )
         assertEquals(
-            OfficeFormatRegistry.Capability.PLANNED,
+            OfficeFormatRegistry.Capability.VIEW,
             DocumentTypes.formatOf("Novel.FB2")?.capability,
         )
         org.junit.Assert.assertFalse(DocumentTypes.isOpenable("application/epub+zip", "Novel.epub"))
