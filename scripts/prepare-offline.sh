@@ -32,6 +32,7 @@ mkdir -p "$STAGE/project" "$STAGE/gradle-home"
 echo "==> Копирую исходники и Gradle cache"
 tar -C "$ROOT" \
   --exclude='./.git' \
+  --exclude='./.offline' \
   --exclude='./.offline/gradle-home/daemon' \
   --exclude='./offline-output' \
   --exclude='./android/.gradle' \
