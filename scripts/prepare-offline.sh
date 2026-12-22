@@ -28,10 +28,10 @@ echo "==> Проверяю Rust toolchain и Android targets"
 if command -v rustup >/dev/null 2>&1; then
   (cd "$ENGINE_DIR" && rustup show active-toolchain)
   case "$ABIS" in
-    arm64-v8a) rustup target add aarch64-linux-android ;;
-    armeabi-v7a) rustup target add armv7-linux-androideabi ;;
-    x86_64) rustup target add x86_64-linux-android ;;
-    x86) rustup target add i686-linux-android ;;
+    arm64-v8a) (cd "$ENGINE_DIR" && rustup target add aarch64-linux-android) ;;
+    armeabi-v7a) (cd "$ENGINE_DIR" && rustup target add armv7-linux-androideabi) ;;
+    x86_64) (cd "$ENGINE_DIR" && rustup target add x86_64-linux-android) ;;
+    x86) (cd "$ENGINE_DIR" && rustup target add i686-linux-android) ;;
     *) fail "неподдерживаемая конфигурация WORDOFFICE_ABIS=$ABIS; укажите один ABI." ;;
   esac
 fi
@@ -42,7 +42,7 @@ if ! cargo ndk --version >/dev/null 2>&1; then
 fi
 
 echo "==> Загружаю все Rust crates и Git-зависимости по Cargo.lock"
-cargo fetch --locked --manifest-path "$ENGINE_DIR/Cargo.toml"
+(cd "$ENGINE_DIR" && cargo fetch --locked)
 
 echo "==> Загружаю Gradle и разрешаю Android-зависимости; собираю и тестирую"
 cd "$ANDROID_DIR"
