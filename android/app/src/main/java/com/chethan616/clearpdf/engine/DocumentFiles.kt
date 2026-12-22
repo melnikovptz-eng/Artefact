@@ -19,14 +19,6 @@ import java.security.MessageDigest
  * saving writes the result back to that URI when the app may write there.
  */
 class DocumentFiles(private val context: Context) {
-    companion object {
-        /**
-         * The largest office document (Word, slides, sheets, text) the engine opens: a bigger file
-         * is refused before it is copied in, so the copy can't fill the storage for nothing.
-         */
-        const val OFFICE_COPY_MAX_BYTES: Long = 128L * 1024 * 1024
-    }
-
     private val resolver: ContentResolver get() = context.contentResolver
 
     /** Working copies of opened documents, one folder per source. */
@@ -298,6 +290,12 @@ class DocumentFiles(private val context: Context) {
     }
 
     companion object {
+        /**
+         * The largest office document (Word, slides, sheets, text) the engine opens: a bigger file
+         * is refused before it is copied in, so the copy can't fill the storage for nothing.
+         */
+        const val OFFICE_COPY_MAX_BYTES: Long = 128L * 1024 * 1024
+
         /** The most the copies of shared files take with Keep copies off (#239). */
         const val SHARED_COPIES_BUDGET = 200L * 1024 * 1024
 

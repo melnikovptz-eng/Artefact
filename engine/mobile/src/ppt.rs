@@ -688,7 +688,9 @@ pub(crate) fn import(bytes: &[u8]) -> Result<Presentation, String> {
             loose.get(i).copied()
         };
         let drawn = record.map(|body| read_drawing(body, &s.texts, &mut budget)).unwrap_or_default();
-        let shows = |d: &Drawn| d.text.is_some() || d.picture.and_then(|n| n.checked_sub(1)).and_then(|n| pictures.get(n as usize)).is_some_and(Option::is_some);
+        let shows = |d: &Drawn| {
+            d.text.is_some() || d.picture.and_then(|n| n.checked_sub(1)).and_then(|n| pictures.get(n as usize)).is_some_and(Option::is_some)
+        };
         if drawn.iter().any(shows) {
             let Some(layout) = blank else { break };
             let Some(mut slide) = deckcraft_model::defaults::new_slide(&mut p, layout) else { break };
