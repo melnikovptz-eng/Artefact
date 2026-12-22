@@ -729,6 +729,7 @@
     <string name="files_error_needs_password">Этот документ защищён паролем.</string>
     <string name="files_error_generic">Что-то пошло не так.</string>
     <string name="files_error_no_path">У файла нет пути.</string>
+    <string name="files_error_too_large">Файл слишком большой, чтобы его открыть. Предел — %1$d МБ.</string>
     <string name="files_error_write">Не удалось записать файл.</string>
     <string name="files_error_share">Не удалось поделиться файлом.</string>
     <string name="files_error_share_no_space">Недостаточно места, чтобы поделиться. Освободите место и попробуйте снова.</string>

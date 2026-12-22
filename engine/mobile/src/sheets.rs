@@ -264,11 +264,21 @@ impl SheetBook {
     }
 
     /// Write the workbook to `path` in the format its name says (.xlsx, .xls, .ods, .csv, ...): a save.
+    /// The bytes go to `path.tmp` first and are renamed over `path`, so a failed save never
+    /// leaves a half-written workbook in place of the last good one.
     pub(crate) fn save_to(&self, path: &str) -> Result<(), MobileError> {
         let mut s = self.lock();
         let d = s.active_mut().ok_or_else(|| MobileError::Command("no workbook".into()))?;
         let bytes = gridcraft_engine::io::save_bytes(&d.wb, path).map_err(|e| MobileError::Command(e.to_string()))?;
-        std::fs::write(path, bytes).map_err(|e| MobileError::Command(format!("{path}: {e}")))?;
+        let tmp = format!("{path}.tmp");
+        if let Err(e) = std::fs::write(&tmp, bytes) {
+            let _ = std::fs::remove_file(&tmp);
+            return Err(MobileError::Command(format!("{path}: {e}")));
+        }
+        if let Err(e) = std::fs::rename(&tmp, path) {
+            let _ = std::fs::remove_file(&tmp);
+            return Err(MobileError::Command(format!("{path}: {e}")));
+        }
         d.saved = d.wb.clone();
         Ok(())
     }
