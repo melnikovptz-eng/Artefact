@@ -3994,6 +3994,8 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
     // ---- Home, Files, Search -----------------------------------------------------------------
 
     var homeTab by mutableStateOf(com.chethan616.clearpdf.ui.home.HomeTab.Home)
+    /** Search requested from the home menu; consumed by the Files screen. */
+    var filesSearchQuery by mutableStateOf("")
     var settingsOpen by mutableStateOf(false)
     internal var savedLinksOpen by mutableStateOf(false)
     internal val savedLinks by lazy { com.chethan616.clearpdf.notes.SavedLinks.shared(app) }
