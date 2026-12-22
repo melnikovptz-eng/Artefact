@@ -4,6 +4,8 @@ import android.app.AlertDialog
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.text.Selection
+import android.text.SpannableString
 import android.view.Gravity
 import android.widget.Button
 import android.widget.EditText
@@ -199,7 +201,9 @@ class Fb2ReaderActivity : ComponentActivity() {
             val layout = textView.layout ?: return@post
             val line = layout.getLineForOffset(found)
             scroll.smoothScrollTo(0, layout.getLineTop(line))
-            textView.setSelection(found, (found + query.length).coerceAtMost(textView.length()))
+            val selectableText = SpannableString(textView.text)
+            Selection.setSelection(selectableText, found, (found + query.length).coerceAtMost(selectableText.length))
+            textView.text = selectableText
         }
     }
 
