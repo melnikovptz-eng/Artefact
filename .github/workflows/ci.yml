@@ -113,14 +113,15 @@ jobs:
         working-directory: android
         run: gradle assembleDebug testDebugUnitTest -Partefact.abis=arm64-v8a --no-daemon --no-configuration-cache
 
-      # Artefact is offline: the built app must ask for no network access, nor for the storage and
-      # phone-state permissions a library's manifest can drag in unasked
-      - name: The app stays offline
+      # No unexpected permission: the app must not ask for the storage and phone-state permissions
+      # a library's manifest can drag in unasked. INTERNET is on purpose (P0-13: the book catalogue
+      # and downloads are started by the user), so it is allowed here and only the rest is refused.
+      - name: The app asks for no unexpected permission
         run: |
           aapt2="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -n 1)aapt2"
           perms="$("$aapt2" dump permissions android/app/build/outputs/apk/debug/*.apk)"
           echo "$perms"
-          if grep -E "uses-permission: name=\x27android\.permission\.(INTERNET|CHANGE_NETWORK_STATE|ACCESS_WIFI_STATE|CHANGE_WIFI_STATE|READ_PHONE_STATE|READ_EXTERNAL_STORAGE|WRITE_EXTERNAL_STORAGE)\x27" <<<"$perms"; then
+          if grep -E "uses-permission: name=\x27android\.permission\.(CHANGE_NETWORK_STATE|ACCESS_WIFI_STATE|CHANGE_WIFI_STATE|READ_PHONE_STATE|READ_EXTERNAL_STORAGE|WRITE_EXTERNAL_STORAGE)\x27" <<<"$perms"; then
             echo "::error::The app asks for a permission it must not have (see above)"
             exit 1
           fi

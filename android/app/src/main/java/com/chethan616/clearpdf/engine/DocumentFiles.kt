@@ -155,10 +155,34 @@ class DocumentFiles(private val context: Context) {
         resolver.query(uri, arrayOf(DocumentsContract.Document.COLUMN_FLAGS), null, null, null)?.use { c -> if (c.moveToFirst() && !c.isNull(0)) c.getInt(0) else null }
     }.getOrNull()
 
-    /** Write [file] over [uri] (truncating it). */
+    /**
+     * Write [file] over [uri]. The bytes are staged in a temporary file in the cache first, and
+     * the room they need is checked there, so a copy that can't be made (a full phone, a file
+     * gone) fails before the document is touched: the user's file stays as it was. Only then is
+     * the document's stream opened and the staged bytes copied into it. The stream is opened with
+     * `"rwt"` where the provider takes it, so the document's length is not cut before the bytes
+     * arrive; providers that refuse that mode get `"wt"`, as before. No rename is needed: the
+     * document the user picked stays the one written.
+     */
     fun writeBack(file: File, uri: Uri) {
-        val out = resolver.openOutputStream(uri, "wt") ?: error(context.getString(R.string.files_error_write))
-        out.use { o -> file.inputStream().use { it.copyTo(o) } }
+        val staging = File(context.cacheDir, "writeback").apply { mkdirs() }
+        val now = System.currentTimeMillis()
+        staging.listFiles()?.forEach { if (now - it.lastModified() > STAGING_MAX_AGE) it.delete() }
+        if (staging.usableSpace < file.length()) error(context.getString(R.string.files_error_write))
+        val tmp = File.createTempFile("doc-", ".part", staging)
+        try {
+            file.inputStream().use { input -> tmp.outputStream().use { input.copyTo(it) } }
+            if (tmp.length() != file.length()) error(context.getString(R.string.files_error_write))
+            val out = runCatching { resolver.openOutputStream(uri, "rwt") }.getOrNull()
+                ?: resolver.openOutputStream(uri, "wt")
+                ?: error(context.getString(R.string.files_error_write))
+            out.use { o ->
+                tmp.inputStream().use { it.copyTo(o) }
+                o.flush()
+            }
+        } finally {
+            tmp.delete()
+        }
     }
 
     /** Keep access to [uri] across restarts, for Recent files (when the provider allows it). */
@@ -260,6 +284,9 @@ class DocumentFiles(private val context: Context) {
     companion object {
         /** The most the copies of shared files take with Keep copies off (#239). */
         const val SHARED_COPIES_BUDGET = 200L * 1024 * 1024
+
+        /** How long a staged write-back file is kept if a save died before it was deleted (a day). */
+        private const val STAGING_MAX_AGE = 24L * 60 * 60 * 1000
 
         /**
          * A file name without path separators or control characters, ending in `.pdf` unless it
