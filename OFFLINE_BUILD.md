@@ -1,36 +1,52 @@
-# Word&Office — офлайн-комплект разработки
+# Word&Office — комплект для продолжения разработки
 
-Этот комплект подготавливает переносимую папку проекта с исходниками и локальным кэшем Gradle. Первичная подготовка выполняется при наличии интернета, после чего сборка может идти без сети.
+Этот комплект предназначен для переноса проекта на другое устройство и подготовки к сборке с минимальной зависимостью от сети. Он включает не только Android-исходники, но и Rust-часть приложения, локальные кэши зависимостей и Android SDK (если SDK задан при подготовке).
 
-## Что уже лежит в репозитории
-- Исходники Android-приложения и модуля backdrop.
-- Gradle build-файлы, version catalog и Gradle Wrapper.
-- Кодовая база Artefact, изменения Word&Office, тесты, ресурсы.
-- Лицензии и уведомления: LICENSE-*, NOTICE, ATTRIBUTION.*.
+## Что уже хранится в репозитории
+- Полные исходники Android-приложения и Rust engine.
+- Vendored-код сторонних компонентов, уже находящийся в `engine/vendor`.
+- Зафиксированные версии Rust crates и Git-зависимостей в `engine/Cargo.lock`.
+- Gradle Wrapper, Android Gradle Plugin, Kotlin, Compose и version catalog.
+- Readium Kotlin Toolkit 3.2.0 и остальные Maven-зависимости, объявленные в Gradle.
+- Тесты, ресурсы, документация, лицензии и NOTICE/ATTRIBUTION.
 
-## Что не хранится в Git
-Внешние библиотеки (включая Readium 3.2.0), Gradle plugins, Android SDK/Build Tools и локальный Gradle cache. Readium подключён как Maven-зависимость; его исходники не скопированы в репозиторий.
+## Подготовка полного локального комплекта
 
-## Подготовка архива
-Требуются Linux или Termux, JDK, tar и свободное место. Из корня распакованного репозитория запусти:
+Нужны интернет на этапе подготовки, JDK, Rust toolchain, Android SDK/NDK, `cargo-ndk`, `tar` и свободное место. Из корня репозитория:
 
-    bash scripts/prepare-offline.sh
+```bash
+bash scripts/prepare-offline.sh
+```
 
-Скрипт использует отдельный Gradle home внутри проекта, скачивает Gradle distribution и зависимости, выполняет debug-сборку и unit-тесты для прогрева кэша, по возможности копирует Android SDK из ANDROID_HOME/ANDROID_SDK_ROOT и создаёт WordOffice-offline.tar.gz (и ZIP, если установлен zip).
+По умолчанию подготавливается ABI `arm64-v8a` (телефон). Для другого одного ABI можно задать `WORDOFFICE_ABIS` перед запуском: `arm64-v8a`, `armeabi-v7a`, `x86_64` или `x86`.
 
-Если SDK не найден, архив всё равно содержит исходники и Gradle cache, но на целевом устройстве потребуется заранее перенести совместимый Android SDK. JDK также устанавливается отдельно.
+Скрипт:
+1. Проверяет Java и Rust toolchain.
+2. Устанавливает `cargo-ndk 4.1.2`, если его нет, и добавляет нужный Rust target.
+3. Загружает все Rust crates и pinned Git-зависимости из `Cargo.lock`.
+4. Выполняет Android debug build и unit tests, чтобы заполнить Gradle cache.
+5. Копирует исходники, Gradle cache, Cargo registry/Git cache, Android SDK (если задан) и собранный debug APK.
+6. Создаёт `offline-output/WordOffice-offline.tar.gz` и ZIP (если установлен `zip`).
 
-## Сборка без интернета
-После распаковки комплекта:
+## Сборка из готового комплекта
 
-    export GRADLE_USER_HOME="$PWD/gradle-home"
-    cd project/android
-    ./gradlew --offline :app:assembleDebug
-    ./gradlew --offline :app:testDebugUnitTest
+Распакуйте архив. Установите совместимый JDK и, если он не включён, Android SDK/NDK. Затем из корня комплекта:
 
-Если Gradle сообщает, что зависимость отсутствует в кэше, значит подготовительный запуск не разрешил нужную конфигурацию. Повтори подготовку онлайн. Режим --offline недостающие зависимости не скачивает.
+```bash
+export GRADLE_USER_HOME="$PWD/gradle-home"
+export CARGO_HOME="$PWD/cargo-home"
+export PATH="$CARGO_HOME/bin:$PATH"
+cd project/android
+./gradlew --offline :app:assembleDebug -Partefact.abis=arm64-v8a
+./gradlew --offline :app:testDebugUnitTest -Partefact.abis=arm64-v8a
+```
 
-## Ограничения
-- Архив не гарантирует сборку на любой ОС/архитектуре: JDK, Android SDK и нативные Rust-компоненты должны соответствовать целевой среде.
-- Внешние донорские проекты, не используемые как зависимости текущей сборки, автоматически не копируются. Основой Word&Office является Artefact; Readium подключён как библиотека.
-- Ключи подписи релизов намеренно не включаются; для debug-сборки они не нужны.
+## Важные ограничения
+
+- Архив ещё не создан автоматически этим коммитом: его создаёт скрипт при запуске в подготовленной среде.
+- Android SDK/NDK и Rust toolchain зависят от ОС и архитектуры. Кэш с Linux x86_64 runner не является готовым SDK для Android/Termux ARM64.
+- Скрипт копирует установленный SDK и Cargo cache, но не переносит сам JDK и установленный rustup toolchain. На целевом устройстве они должны быть установлены совместимо до офлайн-сборки.
+- Readium и другие Maven-библиотеки остаются Gradle dependencies; их артефакты попадают в Gradle cache во время успешного подготовительного build.
+- OCR-модели, если они не присутствуют в `engine/assets/models`, не создаются этим скриптом.
+- Ключи подписи релизов намеренно не включаются.
+- Неиспользуемые донорские репозитории не добавляются автоматически: в проект включается только код, реально используемый как зависимость, либо явно vendored-компонент с сохранением лицензии.
