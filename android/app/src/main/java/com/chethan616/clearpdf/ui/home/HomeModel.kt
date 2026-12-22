@@ -7,7 +7,7 @@ import java.util.Calendar
 import java.util.Date
 
 /** The places the dock goes. */
-enum class HomeTab { Home, Files, Tools }
+enum class HomeTab { Home, Files, Books, Tools }
 
 /** A file as the lists show it, wherever it comes from (recent, starred, on this device). */
 data class FileRow(

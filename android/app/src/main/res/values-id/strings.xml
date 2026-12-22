@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_language">Bahasa aplikasi</string>
+    <string name="settings_language_body">Pilih bahasa yang digunakan di Word&amp;Office.</string>
+    <string name="settings_language_system">Default sistem (%1$s)</string>
+    <string name="open_with">Buka dengan Word&amp;Office</string>
+    <string name="common_cancel">Batal</string>
+    <string name="common_save">Simpan</string>
+    <string name="common_back">Kembali</string>
+    <string name="home_tab_files">File</string>
+    <string name="home_tab_tools">Alat</string>
+    <string name="home_settings">Pengaturan</string>
+    <string name="home_list_recent">Terbaru</string>
+    <string name="home_list_starred">Favorit</string>
+    <string name="home_list_on_device">Di perangkat</string>
+    <string name="home_open_file">Buka file</string>
+    <string name="book_progress_percent">Dibaca %1$d%%</string>
+    <string name="book_reader_epub_title">Buku EPUB</string>
+    <string name="book_reader_fb2_title">Buku FB2</string>
+    <string name="book_search">Cari</string>
+    <string name="book_search_close">Tutup pencarian</string>
+    <string name="book_search_hint">Cari di dalam buku</string>
+    <string name="book_search_action">Cari</string>
+    <string name="book_search_none">Tidak ada hasil yang cocok.</string>
+    <string name="book_font_decrease">Perkecil teks</string>
+    <string name="book_font_increase">Perbesar teks</string>
+    <string name="book_error_open_fb2">File FB2 tidak dapat dibuka.</string>
+    <string name="book_error_open_file">File tidak dapat dibuka.</string>
+    <string name="book_error_empty_text">Tidak ditemukan teks yang dapat dibaca dalam buku ini.</string>
+</resources>

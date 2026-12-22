@@ -15,11 +15,11 @@ import com.chethan616.clearpdf.ui.notes.plainText
 import java.io.File
 import java.security.MessageDigest
 
-/** A PDF on the phone: where it is, its name, folder, size and when it was last changed. */
+/** A supported local file: its URI, name, folder, size and last modification time. */
 data class LocalPdf(val uri: Uri, val path: String?, val name: String, val folder: String, val size: Long, val modified: Long)
 
 /**
- * The PDFs in the folders the user has chosen for "On this device", and the ones PdfCraft saved
+ * The supported files in the folders the user has chosen for "On this device", and the ones Word&Office saved
  * itself (copies, scans, combined files in Downloads, which the media store shows an app without
  * any permission), newest first. Folders are picked with the system's folder picker (no access to
  * all files): the app keeps a lasting grant for each one and reads, saves, renames and deletes its
@@ -110,25 +110,29 @@ object LocalFiles {
         return out
     }
 
-    /** The PDFs this app put in shared storage itself (the media store lists only those to it). */
+    /** Files this app put in shared storage itself (the media store lists only those to it). */
     private fun ownFiles(context: Context): List<LocalPdf> {
         val out = ArrayList<LocalPdf>()
         val collection = MediaStore.Files.getContentUri("external")
         val projection = arrayOf(
             MediaStore.Files.FileColumns._ID,
             MediaStore.Files.FileColumns.DISPLAY_NAME,
+            MediaStore.Files.FileColumns.MIME_TYPE,
             MediaStore.Files.FileColumns.SIZE,
             MediaStore.Files.FileColumns.DATE_MODIFIED,
             MediaStore.Files.FileColumns.RELATIVE_PATH,
         )
-        val selection = "${MediaStore.Files.FileColumns.MIME_TYPE} = ? OR ${MediaStore.Files.FileColumns.DISPLAY_NAME} LIKE ?"
+        // Include every format the app can actually open, not only PDFs. This covers documents
+        // saved by Word&Office in shared storage without broad storage permissions.
         runCatching {
-            context.contentResolver.query(collection, projection, selection, arrayOf("application/pdf", "%.pdf"), null)?.use { c ->
+            context.contentResolver.query(collection, projection, null, null, null)?.use { c ->
                 while (c.moveToNext()) {
                     val name = c.getString(1) ?: continue
                     if (name.startsWith(".")) continue
-                    val folder = c.getString(4)?.trimEnd('/')?.substringAfterLast('/') ?: ""
-                    out.add(LocalPdf(ContentUris.withAppendedId(collection, c.getLong(0)), null, name, folder, c.getLong(2), c.getLong(3) * 1000))
+                    val mime = c.getString(2)
+                    if (!DocumentTypes.isOpenable(mime, name)) continue
+                    val folder = c.getString(5)?.trimEnd('/')?.substringAfterLast('/') ?: ""
+                    out.add(LocalPdf(ContentUris.withAppendedId(collection, c.getLong(0)), null, name, folder, c.getLong(3), c.getLong(4) * 1000))
                 }
             }
         }

@@ -272,10 +272,9 @@ android {
     ndkVersion = "29.0.14206865"
 
     defaultConfig {
-        applicationId = "com.chethan616.clearpdf"
+        applicationId = "com.wordoffice.app"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         minSdk = minApi
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         targetSdk = 37
         versionCode = appVersionCode
         versionName = appVersion
@@ -324,6 +323,7 @@ android {
         includeInBundle = false
     }
     compileOptions {
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -402,6 +402,14 @@ tasks.configureEach {
 }
 
 dependencies {
+    // Readium Kotlin Toolkit: EPUB parsing and the native Android EPUB navigator.
+    implementation(libs.readium.shared)
+    implementation(libs.readium.streamer)
+    implementation(libs.readium.navigator)
+    implementation(libs.readium.navigator.web.reflowable)
+    implementation(libs.readium.navigator.web.fixedlayout)
+    coreLibraryDesugaring(libs.desugar.jdk.libs)
+
     implementation("cz.adaptech.tesseract4android:tesseract4android:4.9.0")
     implementation("com.journeyapps:zxing-android-embedded:4.3.0")
     implementation(libs.androidx.core.ktx)

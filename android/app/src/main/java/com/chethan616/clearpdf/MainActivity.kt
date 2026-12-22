@@ -63,11 +63,14 @@ open class MainActivity : ComponentActivity() {
     private val vm: AppViewModel by viewModels()
 
     /** Browse: any PDF a document provider offers, opened with write access when it allows. */
-    private val pickPdf = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let(vm::open) }
+    private val pickPdf = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let { if (isSupportedBook(it)) openSupportedBook(it) else vm.open(it) } }
 
     private var pickKind = FilePickKind.Open
     private val pickMany = registerForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris -> vm.onFilesPicked(pickKind, uris) }
-    private val pickOne = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> vm.onFilesPicked(pickKind, listOfNotNull(uri)) }
+    private val pickOne = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null && pickKind == FilePickKind.Open && isSupportedBook(uri)) openSupportedBook(uri)
+        else vm.onFilesPicked(pickKind, listOfNotNull(uri))
+    }
 
     // Save a copy as the file's own type (#185): opened as a PDF save, the picker added ".pdf" to a Word
     // document's name and stored it as a PDF ("Report.docx.pdf"), which nothing could open
@@ -101,6 +104,48 @@ open class MainActivity : ComponentActivity() {
     private val pickTab = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         launchingPdfTabPicker = false
         vm.onFilesPicked(FilePickKind.PdfTab, listOfNotNull(uri))
+    }
+
+    /** Book formats have dedicated readers and must bypass the PDF/office document engine. */
+    private fun isSupportedBook(uri: Uri): Boolean {
+        val mime = contentResolver.getType(uri)?.substringBefore(';')?.lowercase()
+        if (mime == DocumentTypes.FB2 || mime == DocumentTypes.EPUB) return true
+        val displayName = runCatching {
+            contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)
+                ?.use { cursor ->
+                    if (cursor.moveToFirst()) cursor.getString(0) else null
+                }
+        }.getOrNull()?.trim()?.lowercase()
+        return displayName?.endsWith(".fb2") == true || displayName?.endsWith(".epub") == true
+    }
+
+    private fun openSupportedBook(uri: Uri) {
+        // OpenDocument grants persistable access; keep it so the Books list can reopen the same URI.
+        // External ACTION_VIEW grants are often temporary, so failure is expected and harmless.
+        runCatching {
+            contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        val mime = contentResolver.getType(uri)?.substringBefore(';')?.lowercase()
+        val displayName = runCatching {
+            contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)
+                ?.use { cursor -> if (cursor.moveToFirst()) cursor.getString(0) else null }
+        }.getOrNull()
+        val isEpub = when (mime) {
+            DocumentTypes.EPUB -> true
+            DocumentTypes.FB2 -> false
+            else -> displayName?.endsWith(".epub", ignoreCase = true) == true
+        }
+        val target = if (isEpub) {
+            com.chethan616.clearpdf.books.EpubReaderActivity::class.java
+        } else {
+            com.chethan616.clearpdf.books.Fb2ReaderActivity::class.java
+        }
+        val bookMime = if (isEpub) DocumentTypes.EPUB else DocumentTypes.FB2
+        val intent = Intent(this, target)
+            .setAction(Intent.ACTION_VIEW)
+            .setDataAndType(uri, bookMime)
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        launchSafely { startActivity(intent) }
     }
 
     private fun requestPhoto(uri: Uri, note: Boolean) {
@@ -270,7 +315,6 @@ open class MainActivity : ComponentActivity() {
         val uri: Uri? = when (intent?.action) {
             Intent.ACTION_VIEW -> intent.data
             Intent.ACTION_SEND -> IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)
-            Intent.ACTION_SEND_MULTIPLE -> IntentCompat.getParcelableArrayListExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)?.firstOrNull()
             else -> null
         }
         // from Quick Preview: its own copy when Android didn't pass the original on

@@ -592,9 +592,7 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
         if (!doc.info.dirty && !doc.notWrittenBack) return true
         return try {
             // an office document is saved by its own engine, in its own format, into the working copy
-            if (doc.info.dirty) {
-                if (doc.isOffice) eng.command { saveOffice(doc.id, doc.file.absolutePath) } else eng.tool("doc_save", mapOf("doc" to doc.id))
-            }
+            if (doc.info.dirty) saveWorkingCopy(doc, eng)
             refresh(doc)
             val src = doc.source
             if (src != null && src.scheme == "content") {
@@ -615,6 +613,15 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
             if (!quiet) tell(e.userMessage)
             false
         }
+    }
+
+    /**
+     * Write [doc]'s changes into its working copy: an office document through its own engine
+     * (`saveOffice`, in its own format), anything else through the PDF tools (`doc_save`). The
+     * office documents aren't in the tool session, so `doc_save` refuses their ids.
+     */
+    private suspend fun saveWorkingCopy(doc: OpenDocument, eng: Engine) {
+        if (doc.isOffice) eng.command { saveOffice(doc.id, doc.file.absolutePath) } else eng.tool("doc_save", mapOf("doc" to doc.id))
     }
 
     /** Read the document's state from the engine again (after an edit, undo or save). */
@@ -922,8 +929,9 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
         if (target == doc.source) return tell(text(R.string.copy_choose_different_file))
         viewModelScope.launch {
             try {
+                val eng = engine ?: error(text(R.string.msg_engine_not_started))
                 // a read-only source can't take the changes, but the working copy has them all
-                if (doc.info.dirty) engine?.tool("doc_save", mapOf("doc" to doc.id))
+                if (doc.info.dirty) saveWorkingCopy(doc, eng)
                 withContext(Dispatchers.IO) { files.writeBack(doc.file, target) }
                 refresh(doc)
                 tell(text(R.string.msg_saved_copy))
@@ -3994,6 +4002,8 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
     // ---- Home, Files, Search -----------------------------------------------------------------
 
     var homeTab by mutableStateOf(com.chethan616.clearpdf.ui.home.HomeTab.Home)
+    /** Search requested from the home menu; consumed by the Files screen. */
+    var filesSearchQuery by mutableStateOf("")
     var settingsOpen by mutableStateOf(false)
     internal var savedLinksOpen by mutableStateOf(false)
     internal val savedLinks by lazy { com.chethan616.clearpdf.notes.SavedLinks.shared(app) }
@@ -4210,7 +4220,7 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
     /** The app's version, as the About page shows it. */
     val appVersion: String = runCatching { app.packageManager.getPackageInfo(app.packageName, 0).versionName }.getOrNull() ?: "?"
 
-    /** Look for the PDFs on the phone (at most every half minute unless [force]d). */
+    /** Look for supported local documents and books (at most every half minute unless [force]d). */
     fun scanLocal(force: Boolean = false) {
         hasFileAccess = com.chethan616.clearpdf.engine.LocalFiles.hasAccess(getApplication())
         val now = System.currentTimeMillis()
@@ -4236,7 +4246,7 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
         return com.chethan616.clearpdf.engine.LocalFiles.folders(app).map { it to com.chethan616.clearpdf.engine.LocalFiles.folderName(app, it) }
     }
 
-    /** A folder chosen in the picker: list its PDFs from now on. */
+    /** A folder chosen in the picker: list its supported documents and books from now on. */
     fun addLocalFolder(tree: Uri) {
         com.chethan616.clearpdf.engine.LocalFiles.addFolder(getApplication(), tree)
         hasFileAccess = com.chethan616.clearpdf.engine.LocalFiles.hasAccess(getApplication())

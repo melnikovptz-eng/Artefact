@@ -343,7 +343,10 @@ internal sealed interface PreviewState {
     class Ready(val info: DocumentInfo, val images: PageImages, val view: ViewerState, val name: String, val size: Long, val engine: Engine) : PreviewState {
         suspend fun close(eng: Engine) {
             images.close()
-            runCatching { eng.tool("doc_close", mapOf("doc" to info.id, "discard_changes" to true)) }
+            // an office document lives in the engine's office map: doc_close doesn't know its id,
+            // close() is what frees it (as AppViewModel.closeQuietly does)
+            if (DocumentTypes.isOfficeName(name)) runCatching { eng.command { close(info.id, true) } }
+            else runCatching { eng.tool("doc_close", mapOf("doc" to info.id, "discard_changes" to true)) }
         }
     }
 }

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_language">ऐप की भाषा</string>
+    <string name="settings_language_body">Word&amp;Office में दिखाई जाने वाली भाषा चुनें।</string>
+    <string name="settings_language_system">सिस्टम डिफ़ॉल्ट (%1$s)</string>
+    <string name="open_with">Word&amp;Office में खोलें</string>
+    <string name="common_cancel">रद्द करें</string>
+    <string name="common_save">सहेजें</string>
+    <string name="common_back">वापस</string>
+    <string name="home_tab_files">फ़ाइलें</string>
+    <string name="home_tab_tools">टूल</string>
+    <string name="home_settings">सेटिंग</string>
+    <string name="home_list_recent">हाल ही के</string>
+    <string name="home_list_starred">पसंदीदा</string>
+    <string name="home_list_on_device">डिवाइस पर</string>
+    <string name="home_open_file">फ़ाइल खोलें</string>
+    <string name="book_progress_percent">%1$d%% पढ़ा गया</string>
+    <string name="book_reader_epub_title">EPUB पुस्तक</string>
+    <string name="book_reader_fb2_title">FB2 पुस्तक</string>
+    <string name="book_search">खोजें</string>
+    <string name="book_search_close">खोज बंद करें</string>
+    <string name="book_search_hint">पुस्तक में खोजें</string>
+    <string name="book_search_action">खोजें</string>
+    <string name="book_search_none">कोई परिणाम नहीं मिला।</string>
+    <string name="book_font_decrease">पाठ छोटा करें</string>
+    <string name="book_font_increase">पाठ बड़ा करें</string>
+    <string name="book_error_open_fb2">FB2 फ़ाइल नहीं खुल सकी।</string>
+    <string name="book_error_open_file">फ़ाइल नहीं खुल सकी।</string>
+    <string name="book_error_empty_text">इस पुस्तक में पढ़ने योग्य पाठ नहीं मिला।</string>
+</resources>

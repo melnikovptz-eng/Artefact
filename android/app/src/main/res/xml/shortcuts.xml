@@ -11,7 +11,7 @@
         <intent
             android:action="android.intent.action.VIEW"
             android:targetClass="com.chethan616.clearpdf.todo.QuickTodoRelay"
-            android:targetPackage="com.chethan616.clearpdf">
+            android:targetPackage="com.wordoffice.app">
             <!-- by way of a relay: opened by the launcher itself, the panel sat over black (see QuickTodoRelay) -->
         </intent>
     </shortcut>
@@ -23,7 +23,7 @@
         <intent
             android:action="android.intent.action.MAIN"
             android:targetClass="com.chethan616.clearpdf.MainActivity"
-            android:targetPackage="com.chethan616.clearpdf">
+            android:targetPackage="com.wordoffice.app">
             <extra android:name="com.chethan616.clearpdf.OPEN_FILES" android:value="true" />
         </intent>
     </shortcut>

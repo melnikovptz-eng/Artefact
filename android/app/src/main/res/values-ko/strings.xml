@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_language">앱 언어</string>
+    <string name="settings_language_body">Word&amp;Office에서 사용할 언어를 선택하세요.</string>
+    <string name="settings_language_system">시스템 기본값 (%1$s)</string>
+    <string name="open_with">Word&amp;Office에서 열기</string>
+    <string name="common_cancel">취소</string>
+    <string name="common_save">저장</string>
+    <string name="common_back">뒤로</string>
+    <string name="home_tab_files">파일</string>
+    <string name="home_tab_tools">도구</string>
+    <string name="home_settings">설정</string>
+    <string name="home_list_recent">최근 항목</string>
+    <string name="home_list_starred">즐겨찾기</string>
+    <string name="home_list_on_device">기기</string>
+    <string name="home_open_file">파일 열기</string>
+    <string name="book_progress_percent">%1$d%% 읽음</string>
+    <string name="book_reader_epub_title">EPUB 책</string>
+    <string name="book_reader_fb2_title">FB2 책</string>
+    <string name="book_search">검색</string>
+    <string name="book_search_close">검색 닫기</string>
+    <string name="book_search_hint">책에서 검색</string>
+    <string name="book_search_action">찾기</string>
+    <string name="book_search_none">일치하는 항목이 없습니다.</string>
+    <string name="book_font_decrease">글자 크기 줄이기</string>
+    <string name="book_font_increase">글자 크기 키우기</string>
+    <string name="book_error_open_fb2">FB2 파일을 열 수 없습니다.</string>
+    <string name="book_error_open_file">파일을 열 수 없습니다.</string>
+    <string name="book_error_empty_text">이 책에서 읽을 수 있는 텍스트를 찾지 못했습니다.</string>
+</resources>

@@ -1,13 +1,14 @@
 package com.chethan616.clearpdf.engine
 
 /**
- * The kinds of file Artefact opens: PDFs, word-processor documents read by the Word engine
- * (.docx, .doc, .odt, .rtf), presentations read by the slides engine (.pptx) and workbooks read
- * by the sheets engine (.xlsx, .xlsb, .ods, .csv). The engine tells them apart by their bytes; these lists are for the
- * system's pickers, file lists and names, which go by type and extension.
+ * The kinds of files Word&Office opens: PDFs, office documents, spreadsheets, presentations,
+ * plain text, images, mind maps, and books (EPUB/FB2). The engine tells formats apart by their
+ * contents; these lists are for system pickers, file lists and names, which use MIME types/extensions.
  */
 object DocumentTypes {
     const val PDF = "application/pdf"
+    const val FB2 = "application/x-fictionbook+xml"
+    const val EPUB = "application/epub+zip"
 
     /** Word documents, as pickers and other apps type them. */
     val WORD = arrayOf(
@@ -61,7 +62,7 @@ object DocumentTypes {
     val PICKABLE get() = OPENABLE + arrayOf("application/octet-stream", "text/xml", "application/xml")
 
     /** Everything the app opens. */
-    val OPENABLE = arrayOf(PDF) + WORD + SLIDES + SHEETS + TEXT + IMAGES + MIND_MAPS
+    val OPENABLE = arrayOf(PDF, FB2, EPUB) + WORD + SLIDES + SHEETS + TEXT + IMAGES + MIND_MAPS
 
     private val WORD_EXTENSIONS = setOf("docx", "docm", "dotx", "dotm", "doc", "dot", "odt", "ott", "rtf")
     private val SLIDE_EXTENSIONS = setOf("pptx", "pptm", "ppsx", "ppsm", "potx", "potm", "ppt", "pps", "pot")
@@ -78,12 +79,28 @@ object DocumentTypes {
         Slides(com.chethan616.clearpdf.R.string.files_kind_slides, com.chethan616.clearpdf.ui.LucideIcons.Presentation, com.chethan616.clearpdf.R.string.kind_short_slides),
         Sheets(com.chethan616.clearpdf.R.string.files_kind_sheets, com.chethan616.clearpdf.ui.LucideIcons.Sheet, com.chethan616.clearpdf.R.string.kind_short_sheets),
         Text(com.chethan616.clearpdf.R.string.files_kind_text, com.chethan616.clearpdf.ui.LucideIcons.Type, com.chethan616.clearpdf.R.string.kind_short_text),
+        Books(com.chethan616.clearpdf.R.string.files_kind_books, com.chethan616.clearpdf.ui.LucideIcons.FileText, com.chethan616.clearpdf.R.string.kind_short_books),
         Images(com.chethan616.clearpdf.R.string.files_kind_images, com.chethan616.clearpdf.ui.LucideIcons.Images, com.chethan616.clearpdf.R.string.kind_short_images),
         MindMaps(com.chethan616.clearpdf.R.string.files_kind_mindmaps, com.chethan616.clearpdf.ui.LucideIcons.Network, com.chethan616.clearpdf.R.string.kind_short_maps),
     }
 
-    /** The kind a file named [name] is. */
-    fun kindOf(name: String): Kind = when (extension(name)) {
+    /** The registered Word&Office format, if this format has an explicit capability entry. */
+    fun formatOf(name: String): OfficeFormatRegistry.Format? = OfficeFormatRegistry.byExtension(name)
+
+    /** The kind a file named [name] is. Registered office formats use the central format catalog. */
+    fun kindOf(name: String): Kind {
+        val registered = formatOf(name)?.takeIf { it.capability != OfficeFormatRegistry.Capability.PLANNED }
+        if (registered != null) {
+            when (registered.family) {
+                OfficeFormatRegistry.Family.PDF -> return Kind.Pdf
+                OfficeFormatRegistry.Family.DOCUMENTS -> return Kind.Word
+                OfficeFormatRegistry.Family.SPREADSHEETS -> return Kind.Sheets
+                OfficeFormatRegistry.Family.PRESENTATIONS -> return Kind.Slides
+                OfficeFormatRegistry.Family.TEXT -> return Kind.Text
+                OfficeFormatRegistry.Family.BOOKS -> return Kind.Books
+            }
+        }
+        return when (extension(name)) {
         in WORD_EXTENSIONS -> Kind.Word
         in SLIDE_EXTENSIONS -> Kind.Slides
         in SHEET_EXTENSIONS -> Kind.Sheets
@@ -91,6 +108,7 @@ object DocumentTypes {
         in IMAGE_EXTENSIONS -> Kind.Images
         in MAP_EXTENSIONS -> Kind.MindMaps
         else -> Kind.Pdf
+        }
     }
 
     private fun extension(name: String) = name.substringAfterLast('.', "").lowercase()
@@ -107,18 +125,26 @@ object DocumentTypes {
     fun isMindMapName(name: String) = extension(name) in MAP_EXTENSIONS
 
     /** A name that keeps its own extension: an office document's, a picture's or a mind map's (anything else is a PDF). */
-    fun keepsExtension(name: String) = isOfficeName(name) || isImageName(name) || isMindMapName(name)
+    fun keepsExtension(name: String) = isOfficeName(name) || isImageName(name) || isMindMapName(name) || extension(name) == "fb2" || extension(name) == "epub"
 
     /** An office document's name (Word, slides or a workbook): it keeps its own extension. */
     fun isOfficeName(name: String) = extension(name).let { it in WORD_EXTENSIONS || it in SLIDE_EXTENSIONS || it in SHEET_EXTENSIONS || it in TEXT_EXTENSIONS }
 
     /** Whether a file of type [mime] named [name] is one the viewer opens. */
-    fun isOpenable(mime: String?, name: String) =
-        mime == PDF || mime in WORD || mime in SLIDES || mime in SHEETS || mime in TEXT || mime in IMAGES || mime in MIND_MAPS || extension(name) == "pdf" || keepsExtension(name)
+    fun isOpenable(mime: String?, name: String): Boolean {
+        // MIME types are case-insensitive and providers may append parameters such as charset.
+        val normalizedMime = mime?.substringBefore(';')?.trim()?.lowercase()
+        return normalizedMime == PDF ||
+            normalizedMime in WORD || normalizedMime in SLIDES ||
+            normalizedMime in SHEETS || normalizedMime in TEXT ||
+            normalizedMime in IMAGES || normalizedMime in MIND_MAPS ||
+            normalizedMime == FB2 || normalizedMime == EPUB ||
+            extension(name) == "pdf" || keepsExtension(name)
+    }
 
     /** A file name without its extension, as documents are titled (`Report.docx` → `Report`). */
     fun title(name: String): String =
-        if (keepsExtension(name)) name.substringBeforeLast('.') else name.removeSuffix(".pdf").removeSuffix(".PDF")
+        if (extension(name) == "pdf") name.substringBeforeLast('.') else name
 
     /** The type to hand another app a file named [name] as. */
     fun mimeOf(name: String): String = when (extension(name)) {
@@ -139,6 +165,8 @@ object DocumentTypes {
         "ods" -> SHEETS[4]
         "csv" -> "text/csv"
         "tsv" -> "text/tab-separated-values"
+        "fb2" -> FB2
+        "epub" -> EPUB
         "txt" -> "text/plain"
         "md", "markdown" -> "text/markdown"
         "jpg", "jpeg" -> "image/jpeg"

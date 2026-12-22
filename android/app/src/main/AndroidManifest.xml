@@ -9,10 +9,8 @@
         </intent>
     </queries>
 
-    <!-- No network permission, ever: Artefact works wholly on the device.
-
-         No storage permission: files come through the system's pickers (On this device lists the
-         folders the user picks), and what the app saves goes to Downloads through the media store -->
+    <!-- Local documents remain offline-first. Files are accessed through system pickers and
+         user-selected folders; INTERNET is reserved for explicit online catalogue actions. -->
 
     <!-- A library with no target SDK in its manifest (com.kyant.shapes) makes the build add these
          three on its own, as it does for apps written before Android 1.6. Artefact uses none of
@@ -36,14 +34,17 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
 
+    <!-- Network access is used only by explicitly selected online book/catalogue features. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:name=".ArtefactApplication"
         android:allowBackup="false"
         android:enableOnBackInvokedCallback="true"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@mipmap/word_office_icon"
         android:label="@string/app_name"
         android:requestLegacyExternalStorage="true"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:roundIcon="@mipmap/word_office_icon"
         android:supportsRtl="true"
         android:theme="@style/Theme.Artefact">
 
@@ -108,6 +109,72 @@
                 android:resource="@xml/widget_note_info" />
         </receiver>
 
+        <!-- FB2 is routed to its own offline text reader; it is not passed to the PDF engine. -->
+        <activity
+            android:name=".books.Fb2ReaderActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.Artefact">
+            <intent-filter android:label="@string/app_name">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="application/x-fictionbook+xml" />
+            </intent-filter>
+            <intent-filter android:label="@string/app_name">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="application/octet-stream" />
+                <data android:pathPattern=".*\.fb2" />
+                <data android:pathPattern=".*\..*\.fb2" />
+                <data android:pathPattern=".*\..*\..*\.fb2" />
+                <data android:pathPattern=".*\.FB2" />
+                <data android:pathPattern=".*\..*\.FB2" />
+                <data android:pathPattern=".*\..*\..*\.FB2" />
+            </intent-filter>
+            <intent-filter android:label="@string/app_name">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/x-fictionbook+xml" />
+            </intent-filter>
+        </activity>
+
+        <!-- Reflowable EPUB publications are rendered by Readium. -->
+        <activity
+            android:name=".books.EpubReaderActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.Artefact">
+            <intent-filter android:label="@string/open_with">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="application/epub+zip" />
+            </intent-filter>
+            <intent-filter android:label="@string/open_with">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="application/octet-stream" />
+                <data android:pathPattern=".*\.epub" />
+                <data android:pathPattern=".*\..*\.epub" />
+                <data android:pathPattern=".*\..*\..*\.epub" />
+                <data android:pathPattern=".*\.EPUB" />
+                <data android:pathPattern=".*\..*\.EPUB" />
+                <data android:pathPattern=".*\..*\..*\.EPUB" />
+            </intent-filter>
+            <intent-filter android:label="@string/open_with">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/epub+zip" />
+            </intent-filter>
+        </activity>
+
         <activity
             android:name=".MainActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density"
@@ -128,7 +195,6 @@
                  explicit intent.) -->
             <intent-filter android:label="@string/open_with">
                 <action android:name="android.intent.action.SEND" />
-                <action android:name="android.intent.action.SEND_MULTIPLE" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="application/pdf" />
                 <data android:mimeType="image/jpeg" />
@@ -263,7 +329,7 @@
             android:exported="true"
             android:label="@string/quick_todo_name"
             android:launchMode="singleTask"
-            android:taskAffinity="com.chethan616.clearpdf.quicktodo"
+            android:taskAffinity="com.wordoffice.app.quicktodo"
             android:theme="@style/Theme.Artefact.Preview"
             android:windowSoftInputMode="adjustResize" />
 
@@ -273,7 +339,7 @@
             android:excludeFromRecents="true"
             android:exported="true"
             android:noHistory="true"
-            android:taskAffinity="com.chethan616.clearpdf.quickrelay"
+            android:taskAffinity="com.wordoffice.app.quickrelay"
             android:theme="@android:style/Theme.NoDisplay" />
 
         <service android:name=".engine.TrashCleanup" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="false" />
