@@ -447,6 +447,7 @@ private fun DeskHeader(vm: AppViewModel) {
     }
     if (menu) {
         GlassMenu(anchor, { menu = false }, listOf(
+            GlassMenuItem(stringResource(R.string.home_search_your_files), LucideIcons.Search) { vm.filesSearchQuery = ""; vm.homeTab = HomeTab.Files },
             GlassMenuItem(stringResource(R.string.today_title), LucideIcons.Sun) { vm.openDeskPage(DeskPage.Today) },
             GlassMenuItem(stringResource(R.string.thought_title), LucideIcons.Sparkles) { vm.openDeskPage(DeskPage.Thoughts) },
             GlassMenuItem(stringResource(R.string.home_tab_files), LucideIcons.FolderOpen) { vm.homeTab = HomeTab.Files },
