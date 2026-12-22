@@ -103,7 +103,7 @@ fun FilesScreen(vm: AppViewModel, onBrowse: () -> Unit, booksOnly: Boolean = fal
     val c = clear
     val clean = vm.cleanAppearance
     var tab by rememberSaveable { mutableIntStateOf(0) }
-    var query by rememberSaveable { mutableStateOf("") }
+    var query by rememberSaveable { mutableStateOf(vm.filesSearchQuery) }
     var sortByName by rememberSaveable { mutableStateOf(false) }
     // the other way round: oldest first, or Z to A (#180)
     var reversed by rememberSaveable { mutableStateOf(false) }
@@ -142,7 +142,7 @@ fun FilesScreen(vm: AppViewModel, onBrowse: () -> Unit, booksOnly: Boolean = fal
     // Back (registered after the app's own) cleared the search instead of closing the document (#155)
     val onTop = vm.document == null && vm.toolScreen == null && !vm.settingsOpen && vm.openNote == null
     BackHandler(enabled = onTop && vm.selectedFiles.isNotEmpty()) { vm.selectedFiles.clear() }
-    BackHandler(enabled = onTop && vm.selectedFiles.isEmpty() && query.isNotEmpty()) { query = "" }
+    BackHandler(enabled = onTop && vm.selectedFiles.isEmpty() && query.isNotEmpty()) { query = ""; vm.filesSearchQuery = "" }
 
     val rows: List<FileRow> = when {
         query.isNotBlank() -> vm.searchFiles(query).sortedWith(compareBy<FileRow> { !it.name.lowercase().startsWith(query.trim().lowercase()) }.thenByDescending { it.date })
@@ -185,7 +185,7 @@ fun FilesScreen(vm: AppViewModel, onBrowse: () -> Unit, booksOnly: Boolean = fal
                 }
             }
         }
-        item(key = "search") { SearchCapsule(query, { query = it }, clean, onSearch = { vm.addRecentSearch(query) }) }
+        item(key = "search") { SearchCapsule(query, { query = it; vm.filesSearchQuery = it }, clean, onSearch = { vm.addRecentSearch(query) }) }
         // the file types as chips under the search, so one kind can be picked without opening ⋯
         if (!booksOnly) item(key = "kinds") {
             androidx.compose.foundation.lazy.LazyRow(
